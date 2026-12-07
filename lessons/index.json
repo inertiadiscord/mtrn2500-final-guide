@@ -1,0 +1,18 @@
+[
+  {"n": 0, "slug": "00-start", "title": "Start here: the exam and your plan", "week": "Start", "minutes": 10, "topic": "none"},
+  {"n": 1, "slug": "01-first-program", "title": "Your first C++ program: output, variables, types", "week": "Week 1", "minutes": 45, "topic": "basics"},
+  {"n": 2, "slug": "02-decisions-loops-functions", "title": "Decisions, loops and functions", "week": "Week 1", "minutes": 50, "topic": "functions"},
+  {"n": 3, "slug": "03-references-const-overloading", "title": "References, const, overloading, namespaces", "week": "Week 1", "minutes": 45, "topic": "functions"},
+  {"n": 4, "slug": "04-classes", "title": "Classes: your own types", "week": "Week 2", "minutes": 50, "topic": "classes"},
+  {"n": 5, "slug": "05-memory", "title": "Pointers, the heap and destructors", "week": "Week 2", "minutes": 50, "topic": "memory"},
+  {"n": 6, "slug": "06-enums-and-stl-containers", "title": "enum class, vector, array, map, set, string", "week": "Week 3", "minutes": 50, "topic": "stl"},
+  {"n": 7, "slug": "07-inheritance", "title": "Inheritance and access", "week": "Week 4", "minutes": 40, "topic": "inheritance"},
+  {"n": 8, "slug": "08-iterators-algorithms", "title": "Iterators and algorithms", "week": "Week 5", "minutes": 45, "topic": "stl"},
+  {"n": 9, "slug": "09-exceptions", "title": "Exceptions", "week": "Week 8", "minutes": 40, "topic": "exceptions"},
+  {"n": 10, "slug": "10-streams-files", "title": "Streams: formatting, files, stringstream", "week": "Week 8", "minutes": 50, "topic": "io"},
+  {"n": 11, "slug": "11-operators", "title": "Operator overloading", "week": "Week 8", "minutes": 50, "topic": "operators"},
+  {"n": 12, "slug": "12-polymorphism", "title": "Polymorphism", "week": "Week 9", "minutes": 50, "topic": "polymorphism"},
+  {"n": 13, "slug": "13-templates", "title": "Templates", "week": "Week 9", "minutes": 50, "topic": "templates"},
+  {"n": 14, "slug": "14-graphs-bfs", "title": "Q7 skills: BFS and ordering", "week": "Exam skills", "minutes": 40, "topic": "none"},
+  {"n": 15, "slug": "15-exam-technique", "title": "Exam technique: reading a spec to a full-mark answer", "week": "Exam skills", "minutes": 35, "topic": "none"}
+]

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTRN2500 Final: C++ study notebook</title>
+<meta name="description" content="Learn C++ for the MTRN2500 final from zero: lessons with runnable code, practice questions, past papers and a 4-day plan.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23ffd600%27/%3E%3Ctext x=%2716%27 y=%2721%27 font-family=%27Arial%27 font-weight=%27800%27 font-size=%2712%27 text-anchor=%27middle%27 fill=%27%2315171c%27%3EC++%3C/text%3E%3C/svg%3E">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  try {
+    var t = localStorage.getItem('mtrn2500-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="readbar"></div></div>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="MTRN2500 Final, home">
+    <span class="brand-mark" aria-hidden="true">C++</span>
+    <span class="brand-text"><strong>MTRN2500</strong> Final</span>
+  </a>
+  <div class="topbar-actions">
+    <button class="icon-btn theme-toggle" type="button" data-act="theme" aria-label="Switch colour theme"></button>
+    <button class="icon-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="sidebar">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Course">
+    <div class="side-head">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">C++</span>
+        <span class="brand-text"><strong>MTRN2500</strong> Final</span>
+      </a>
+      <p class="side-count" id="side-count"></p>
+    </div>
+    <div class="side-scroll">
+      <a class="nav-link nav-home" href="#/" data-route="home"></a>
+      <div id="nav-lessons"></div>
+      <div class="nav-group">
+        <p class="nav-week">Study tools</p>
+        <a class="nav-link" href="#/practice" data-route="practice"></a>
+        <a class="nav-link" href="#/papers" data-route="papers"></a>
+        <a class="nav-link" href="#/plan" data-route="plan"></a>
+        <a class="nav-link" href="#/drills" data-route="drills"></a>
+      </div>
+    </div>
+    <div class="side-foot">
+      <button class="theme-btn" type="button" data-act="theme"></button>
+    </div>
+  </nav>
+
+  <main id="main" class="main" tabindex="-1">
+    <div id="view" class="view"><p class="loading">Loading</p></div>
+  </main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.0/lib/marked.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/clike/clike.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/matchbrackets.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/runmode/runmode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="app.js"></script>
+</body>
+</html>

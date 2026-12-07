@@ -1,0 +1,426 @@
+[
+  {
+    "paper": 1,
+    "q": 1,
+    "title": "Temperature Range",
+    "marks": 2.7,
+    "spec": "Write tempRange(fileName) in TempRange.cpp. It reads every whitespace-separated double in the file and returns the highest reading minus the lowest. A file that will not open throws std::runtime_error, and a file with fewer than two readings throws std::invalid_argument.",
+    "plan": [
+      "Open with std::ifstream and throw std::runtime_error straight away if !file.is_open().",
+      "Loop while (file >> reading), counting readings and tracking lowest and highest.",
+      "Set lowest and highest from the first reading (count == 0), not from 0.0.",
+      "After the loop, throw std::invalid_argument if count < 2.",
+      "Return highest - lowest and run the given main."
+    ],
+    "traps": [
+      "Starting lowest/highest at 0.0 breaks all-negative files like temps2.txt (-5 -5 -5 must give 0).",
+      "Two different exceptions: runtime_error for the missing file, invalid_argument for fewer than two readings. Check the file first.",
+      "An empty file and a one-number file both have to throw invalid_argument, so count readings rather than checking the first read.",
+      "Include <fstream> in the .cpp yourself; the header only gives you <string>."
+    ],
+    "topics": [
+      "file I/O (std::ifstream)",
+      "exceptions",
+      "loops and min/max tracking"
+    ],
+    "files": {
+      "TempRange.cpp": "#include \"TempRange.hpp\"\n\n#include <fstream>\n#include <stdexcept>\n\ndouble tempRange(const std::string& fileName) {\n    std::ifstream file{fileName};\n\n    // File check\n    if (!file.is_open()) {\n        throw std::runtime_error(\"Could not open file: \" + fileName);\n    }\n\n    // Read every reading and track the lowest and highest\n    int readingCount{0};\n    double lowest = 0.0;\n    double highest = 0.0;\n    double reading = 0.0;\n\n    while (file >> reading) {\n        if (readingCount == 0) {\n            lowest = reading;\n            highest = reading;\n        } else if (reading < lowest) {\n            lowest = reading;\n        } else if (reading > highest) {\n            highest = reading;\n        }\n        readingCount++;\n    }\n\n    // Need at least two readings\n    if (readingCount < 2) {\n        throw std::invalid_argument(\"Need at least two readings\");\n    }\n\n    double range = highest - lowest;\n    return range;\n}\n"
+    },
+    "minutes": 10
+  },
+  {
+    "paper": 1,
+    "q": 2,
+    "title": "Sensor Calibration",
+    "marks": 2.7,
+    "spec": "Finish an abstract base class Sensor with pure virtual read(raw) and getType(), plus a virtual destructor. LinearSensor returns scale * raw + offset and the type \"Linear\". ClampedSensor clamps raw into [minVal, maxVal] and returns the type \"Clamped\". Both must work through a const Sensor& or const Sensor*.",
+    "plan": [
+      "In Sensor add: virtual double read(double raw) const = 0; virtual std::string getType() const = 0; virtual ~Sensor() = default;",
+      "Give each derived class private members with brace defaults and set them in the given constructor body.",
+      "Override read and getType in each class with const and override.",
+      "ClampedSensor::read: if below the lower bound return it, if above the upper bound return it, else return raw.",
+      "Run the given main to check it prints Linear: 15, Clamped: 100, 0, 42.5."
+    ],
+    "traps": [
+      "Missing const on read or getType means it does not override the pure virtual, so the derived class stays abstract and LinearSensor ls{...} will not compile. Adding override makes the compiler point this out.",
+      "Member names the same as the constructor parameters (scale = scale) silently assign the parameter to itself. Use different member names or this->.",
+      "The type strings are exact: \"Linear\" and \"Clamped\" with capitals.",
+      "Forgetting the virtual destructor loses the mark for that row of the table."
+    ],
+    "topics": [
+      "inheritance",
+      "abstract classes and pure virtual functions",
+      "polymorphism through base references",
+      "const member functions"
+    ],
+    "files": {
+      "Sensors.hpp": "#pragma once\n\n#include <string>\n\nclass Sensor {\n   public:\n    // Pure virtual functions (no body, derived classes must override)\n    virtual double read(double raw) const = 0;\n    virtual std::string getType() const = 0;\n\n    // Virtual destructor\n    virtual ~Sensor() = default;\n};\n\nclass LinearSensor : public Sensor {\n   public:\n    LinearSensor(double scale, double offset) {\n        scaleFactor = scale;\n        offsetAmount = offset;\n    }\n\n    double read(double raw) const override {\n        double calibrated = scaleFactor * raw + offsetAmount;\n        return calibrated;\n    }\n\n    std::string getType() const override {\n        return \"Linear\";\n    }\n\n   private:\n    double scaleFactor{0.0};\n    double offsetAmount{0.0};\n};\n\nclass ClampedSensor : public Sensor {\n   public:\n    ClampedSensor(double minVal, double maxVal) {\n        lowerBound = minVal;\n        upperBound = maxVal;\n    }\n\n    double read(double raw) const override {\n        if (raw < lowerBound) {\n            return lowerBound;\n        }\n        if (raw > upperBound) {\n            return upperBound;\n        }\n        return raw;\n    }\n\n    std::string getType() const override {\n        return \"Clamped\";\n    }\n\n   private:\n    double lowerBound{0.0};\n    double upperBound{0.0};\n};\n"
+    },
+    "minutes": 10
+  },
+  {
+    "paper": 1,
+    "q": 3,
+    "title": "Bounded Buffer",
+    "marks": 2.7,
+    "spec": "Write a class template BoundedBuffer<T> that stores items first-in first-out up to a fixed capacity. A capacity of 0 throws std::invalid_argument, adding to a full buffer throws std::overflow_error without changing it, and popping an empty buffer throws std::out_of_range. size() and isFull() report the current state.",
+    "plan": [
+      "Private members: std::queue<T> items{} and std::size_t maxCapacity{0}.",
+      "Constructor: throw invalid_argument if capacity == 0, otherwise store it.",
+      "add: check isFull() first and throw overflow_error, then push.",
+      "popFront: throw out_of_range if empty, else copy front() into a local, pop(), return the local.",
+      "size returns items.size(); isFull compares it to maxCapacity."
+    ],
+    "traps": [
+      "Three different exception types for three cases: invalid_argument, overflow_error, out_of_range. Mixing them up loses the test.",
+      "Check full before pushing so a failed add leaves the buffer unchanged.",
+      "std::queue::pop() returns void. Save front() first, then pop.",
+      "Include <queue> yourself; it is not in the starter."
+    ],
+    "topics": [
+      "class templates",
+      "std::queue",
+      "exceptions"
+    ],
+    "files": {
+      "BoundedBuffer.hpp": "#pragma once\n\n#include <cstddef>\n#include <queue>\n#include <stdexcept>\n\ntemplate <typename T>\nclass BoundedBuffer {\n   public:\n    explicit BoundedBuffer(std::size_t capacity) {\n        if (capacity == 0) {\n            throw std::invalid_argument(\"Capacity must be at least 1\");\n        }\n        maxCapacity = capacity;\n    }\n\n    void add(const T& item) {\n        // Full check first so the buffer is not changed\n        if (isFull()) {\n            throw std::overflow_error(\"Buffer is full\");\n        }\n        items.push(item);\n    }\n\n    T popFront() {\n        if (items.empty()) {\n            throw std::out_of_range(\"Buffer is empty\");\n        }\n        T oldest = items.front();\n        items.pop();\n        return oldest;\n    }\n\n    std::size_t size() const {\n        return items.size();\n    }\n\n    bool isFull() const {\n        if (items.size() == maxCapacity) {\n            return true;\n        }\n        return false;\n    }\n\n   private:\n    std::queue<T> items{};\n    std::size_t maxCapacity{0};\n};\n"
+    },
+    "minutes": 10
+  },
+  {
+    "paper": 1,
+    "q": 4,
+    "title": "Duration",
+    "marks": 2.7,
+    "spec": "Write a Duration class holding hours, minutes and seconds. The constructor throws std::invalid_argument for any negative part and normalises overflow (1h 59m 75s becomes 2h 0m 15s). Provide totalSeconds(), +, == and < (all based on total time), and << printing HH:MM:SS with each field padded to at least two digits.",
+    "plan": [
+      "Constructor: throw invalid_argument if any argument is negative.",
+      "Convert to total seconds, then hrs = total / 3600, mins = (total % 3600) / 60, secs = total % 60.",
+      "operator+ builds Duration{0, 0, sum of totals} so the constructor does the normalising.",
+      "== and < compare totalSeconds().",
+      "<<: for each field print a '0' first if it is under 10, then the number, with ':' between. Return os."
+    ],
+    "traps": [
+      "Validate before normalising: Duration{5, -1, 120} must still throw.",
+      "Hours are not capped at 24, so 123:04:05 is fine; only pad when the value is under 10.",
+      "Use os, not std::cout, inside operator<<, and return os so chaining works.",
+      "If you use std::setfill('0') it stays set on the stream afterwards; the plain if-padding avoids that."
+    ],
+    "topics": [
+      "classes",
+      "operator overloading (+, ==, <, <<)",
+      "integer division and modulo",
+      "exceptions"
+    ],
+    "files": {
+      "Duration.hpp": "#pragma once\n\n#include <iostream>\n#include <stdexcept>\n\nclass Duration {\n   public:\n    Duration(int hours, int minutes, int seconds) {\n        // Negative check\n        if (hours < 0 || minutes < 0 || seconds < 0) {\n            throw std::invalid_argument(\"Duration parts cannot be negative\");\n        }\n\n        // Normalise through total seconds\n        int total = hours * 3600 + minutes * 60 + seconds;\n        hrs = total / 3600;\n        mins = (total % 3600) / 60;\n        secs = total % 60;\n    }\n\n    int totalSeconds() const {\n        int total = hrs * 3600 + mins * 60 + secs;\n        return total;\n    }\n\n    Duration operator+(const Duration& other) const {\n        // Constructor normalises the summed seconds\n        int sum = totalSeconds() + other.totalSeconds();\n        return Duration{0, 0, sum};\n    }\n\n    bool operator==(const Duration& other) const {\n        if (totalSeconds() == other.totalSeconds()) {\n            return true;\n        }\n        return false;\n    }\n\n    bool operator<(const Duration& other) const {\n        if (totalSeconds() < other.totalSeconds()) {\n            return true;\n        }\n        return false;\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const Duration& d) {\n        // Pad each field to two digits\n        if (d.hrs < 10) {\n            os << '0';\n        }\n        os << d.hrs << ':';\n\n        if (d.mins < 10) {\n            os << '0';\n        }\n        os << d.mins << ':';\n\n        if (d.secs < 10) {\n            os << '0';\n        }\n        os << d.secs;\n\n        return os;\n    }\n\n   private:\n    int hrs{0};\n    int mins{0};\n    int secs{0};\n};\n"
+    },
+    "minutes": 12
+  },
+  {
+    "paper": 1,
+    "q": 5,
+    "title": "Command Frequency",
+    "marks": 2.7,
+    "spec": "Write topCommands(fileName, k). Each line of the log is timestamp, command, status; count only the OK lines per command. Return the k most common command names, highest count first, with ties broken alphabetically, or all of them if there are fewer than k.",
+    "plan": [
+      "Read with while (file >> timestamp >> command >> status) and do okCounts[command]++ only when status == \"OK\".",
+      "Copy the map into a std::vector<std::pair<std::string, int>>.",
+      "std::sort with a lambda: if counts differ, higher count first; otherwise name a < b.",
+      "Push the first k names (stop early if the vector is shorter) into the result.",
+      "Check k = 0 and a file with only ERR lines both give an empty vector."
+    ],
+    "traps": [
+      "Do not touch the map for ERR lines. okCounts[command] on an ERR line creates a 0 entry, and STOP would appear in the output.",
+      "Tie-break is ascending name while the count is descending: two different directions in one comparator.",
+      "Loop bound must respect both k and the vector size, or you index past the end.",
+      "Read the timestamp as a string or int but do not skip it; all three tokens are on every line."
+    ],
+    "topics": [
+      "file I/O",
+      "std::map counting",
+      "std::vector of std::pair",
+      "std::sort with a comparator lambda"
+    ],
+    "files": {
+      "CommandFreq.cpp": "#include \"CommandFreq.hpp\"\n\n#include <algorithm>\n#include <fstream>\n#include <map>\n#include <utility>\n\nstd::vector<std::string> topCommands(const std::string& fileName, int k) {\n    std::ifstream file{fileName};\n\n    // Count OK lines only\n    std::map<std::string, int> okCounts{};\n    std::string timestamp = \"\";\n    std::string command = \"\";\n    std::string status = \"\";\n\n    while (file >> timestamp >> command >> status) {\n        if (status == \"OK\") {\n            okCounts[command]++;\n        }\n    }\n\n    // Copy into a vector so it can be sorted\n    std::vector<std::pair<std::string, int>> ranking{};\n    for (auto const& [name, count] : okCounts) {\n        ranking.push_back({name, count});\n    }\n\n    // Highest count first, ties go alphabetical\n    std::sort(ranking.begin(), ranking.end(),\n              [](const std::pair<std::string, int>& a, const std::pair<std::string, int>& b) {\n                  if (a.second != b.second) {\n                      return a.second > b.second;\n                  }\n                  return a.first < b.first;\n              });\n\n    // Take the top k (or all of them if there are fewer)\n    std::vector<std::string> result{};\n    int available = ranking.size();\n    for (int i{0}; i < k && i < available; i++) {\n        result.push_back(ranking[i].first);\n    }\n\n    return result;\n}\n"
+    },
+    "minutes": 14
+  },
+  {
+    "paper": 1,
+    "q": 6,
+    "title": "Sparse Vector",
+    "marks": 2.7,
+    "spec": "Write SparseVector, a fixed-length integer vector that only stores its non-zero entries. set/get check the index (std::out_of_range), and setting a value to 0 removes it. + returns the element-wise sum, * returns the dot product (both throw std::logic_error on a size mismatch), == compares size and values, and << prints [v0, v1, ...].",
+    "plan": [
+      "Members: int length{0} and std::map<int, int> values{} (index to non-zero value).",
+      "Constructor throws invalid_argument for size <= 0. set and get check 0 <= idx < length first.",
+      "set: if val == 0 erase the index, else store it. get: return 0 if the index is not in the map.",
+      "+: size check, copy this vector's entries into a result, then add the other's entries through set so zero sums get removed.",
+      "*: size check, sum value * other.get(index) over this vector's entries. ==: length and map equal. <<: loop 0 to length - 1 using get."
+    ],
+    "traps": [
+      "Zero must never be stored. In the example 3 + -3 = 0, so nz must be 2, not 3; go through set() in operator+.",
+      "get() is const, so you cannot use values[idx] (it inserts). Use count() then at().",
+      "Four exception types: invalid_argument (size), out_of_range (index, in both set and get), logic_error (size mismatch in + and *).",
+      "Output format is exactly [0, 3, 0, 0, -2]: comma and space between, no trailing comma, use os."
+    ],
+    "topics": [
+      "classes",
+      "std::map",
+      "operator overloading (+, *, ==, <<)",
+      "exceptions",
+      "const correctness"
+    ],
+    "files": {
+      "SparseVector.hpp": "#pragma once\n\n#include <iostream>\n#include <map>\n#include <stdexcept>\n\nclass SparseVector {\n   public:\n    SparseVector(int size) {\n        if (size <= 0) {\n            throw std::invalid_argument(\"Size must be positive\");\n        }\n        length = size;\n    }\n\n    void set(int idx, int val) {\n        if (idx < 0 || idx >= length) {\n            throw std::out_of_range(\"Index out of range\");\n        }\n\n        // Only non-zero values are stored\n        if (val == 0) {\n            values.erase(idx);\n        } else {\n            values[idx] = val;\n        }\n    }\n\n    int get(int idx) const {\n        if (idx < 0 || idx >= length) {\n            throw std::out_of_range(\"Index out of range\");\n        }\n        if (values.count(idx) == 0) {\n            return 0;\n        }\n        return values.at(idx);\n    }\n\n    int nonZeroCount() const {\n        return values.size();\n    }\n\n    SparseVector operator+(const SparseVector& other) const {\n        if (length != other.length) {\n            throw std::logic_error(\"Sizes differ\");\n        }\n\n        // Start with this vector, then add the other one in\n        SparseVector result{length};\n        for (auto const& [index, value] : values) {\n            result.set(index, value);\n        }\n        for (auto const& [index, value] : other.values) {\n            int sum = result.get(index) + value;\n            result.set(index, sum);  // set removes it if the sum is 0\n        }\n        return result;\n    }\n\n    int operator*(const SparseVector& other) const {\n        if (length != other.length) {\n            throw std::logic_error(\"Sizes differ\");\n        }\n\n        // Dot product, zeros add nothing so skip them\n        int total = 0;\n        for (auto const& [index, value] : values) {\n            total = total + value * other.get(index);\n        }\n        return total;\n    }\n\n    bool operator==(const SparseVector& other) const {\n        if (length == other.length && values == other.values) {\n            return true;\n        }\n        return false;\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const SparseVector& v) {\n        os << '[';\n        for (int i{0}; i < v.length; i++) {\n            if (i > 0) {\n                os << \", \";\n            }\n            os << v.get(i);\n        }\n        os << ']';\n        return os;\n    }\n\n   private:\n    int length{0};\n    std::map<int, int> values{};  // index -> non-zero value\n};\n"
+    },
+    "minutes": 15
+  },
+  {
+    "paper": 1,
+    "q": 7,
+    "title": "Grandmaster",
+    "marks": 2.8,
+    "spec": "Part A: write Bishop and Knight deriving from IChessPiece, overriding getType, getPossibleMoves (all on-board squares one move away) and getPossibleFutureMoves(n) (squares reachable in exactly n moves). Part B: playGame(type, start, goal) returns the fewest moves from start to goal, throws std::runtime_error if it can never be reached and std::invalid_argument if the type is not \"knight\" or \"bishop\". Builds with -std=c++14.",
+    "plan": [
+      "Constructors: add : IChessPiece{p} because the base has no default constructor.",
+      "Knight moves: loop over the 8 (column, row) jumps and keep the ones that land on 'a'-'h' and 1-8.",
+      "Bishop moves: for each of the 4 diagonal directions, keep stepping and inserting until you leave the board.",
+      "Future moves: start with a set holding the current square; repeat n times, replacing it with every one-move square from every square in it (make a temp piece at each square).",
+      "playGame: type check first, then BFS with std::queue and a std::map distance. Return distance when you pop the goal; throw runtime_error if the queue empties."
+    ],
+    "traps": [
+      "Without : IChessPiece{p} the constructor does not compile.",
+      "C++14 only: no structured bindings (auto [a, b]); use .first and .second.",
+      "Check the piece type before anything else, so (\"queen\", a1, a1) throws invalid_argument rather than returning 0.",
+      "Set a square's distance the first time you push it and never overwrite it; otherwise squares get queued many times and a longer distance can replace the shortest one.",
+      "The paper's table row bishop c1 to e2 = 2 is impossible (c1 and e2 are different colours); correct BFS throws runtime_error there. Do not special-case it."
+    ],
+    "topics": [
+      "inheritance",
+      "virtual functions and override",
+      "std::set and std::pair",
+      "BFS with std::queue and std::map",
+      "exceptions"
+    ],
+    "files": {
+      "Bishop.hpp": "#pragma once\n\n#include <set>\n#include <string>\n#include <utility>\n#include <vector>\n\n#include \"IChessPiece.hpp\"\n\nclass Bishop : public IChessPiece {\npublic:\n\t// Base class has no default constructor, so pass the position up\n\tBishop(const std::pair<char, int>& p) : IChessPiece{p} {\n\t}\n\n\tstd::string getType() const override {\n\t\treturn \"bishop\";\n\t}\n\n\tstd::set<std::pair<char, int>> getPossibleMoves() const override {\n\t\tstd::set<std::pair<char, int>> moves{};\n\t\tstd::pair<char, int> position = getPosition();\n\n\t\t// The four diagonal directions (column step, row step)\n\t\tstd::vector<std::pair<int, int>> directions{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};\n\n\t\tfor (auto const& direction : directions) {\n\t\t\tchar col = position.first + direction.first;\n\t\t\tint row = position.second + direction.second;\n\n\t\t\t// Keep sliding until we fall off the board\n\t\t\twhile (col >= 'a' && col <= 'h' && row >= 1 && row <= 8) {\n\t\t\t\tmoves.insert({col, row});\n\t\t\t\tcol = col + direction.first;\n\t\t\t\trow = row + direction.second;\n\t\t\t}\n\t\t}\n\n\t\treturn moves;\n\t}\n\n\tstd::set<std::pair<char, int>> getPossibleFutureMoves(int n) const override {\n\t\t// Squares we can be on after 0 moves\n\t\tstd::set<std::pair<char, int>> current{getPosition()};\n\n\t\tfor (int step{0}; step < n; step++) {\n\t\t\tstd::set<std::pair<char, int>> next{};\n\n\t\t\t// Every square reachable in one more move from each current square\n\t\t\tfor (auto const& square : current) {\n\t\t\t\tBishop piece{square};\n\t\t\t\tstd::set<std::pair<char, int>> moves = piece.getPossibleMoves();\n\t\t\t\tfor (auto const& move : moves) {\n\t\t\t\t\tnext.insert(move);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tcurrent = next;\n\t\t}\n\n\t\treturn current;\n\t}\n};\n",
+      "Knight.hpp": "#pragma once\n\n#include <set>\n#include <string>\n#include <utility>\n#include <vector>\n\n#include \"IChessPiece.hpp\"\n\nclass Knight : public IChessPiece {\npublic:\n\t// Base class has no default constructor, so pass the position up\n\tKnight(const std::pair<char, int>& p) : IChessPiece{p} {\n\t}\n\n\tstd::string getType() const override {\n\t\treturn \"knight\";\n\t}\n\n\tstd::set<std::pair<char, int>> getPossibleMoves() const override {\n\t\tstd::set<std::pair<char, int>> moves{};\n\t\tstd::pair<char, int> position = getPosition();\n\n\t\t// The eight L-shaped jumps (column step, row step)\n\t\tstd::vector<std::pair<int, int>> jumps{{1, 2},   {2, 1},   {2, -1}, {1, -2},\n\t\t                                       {-1, -2}, {-2, -1}, {-2, 1}, {-1, 2}};\n\n\t\tfor (auto const& jump : jumps) {\n\t\t\tchar col = position.first + jump.first;\n\t\t\tint row = position.second + jump.second;\n\n\t\t\t// Only keep squares that are still on the board\n\t\t\tif (col >= 'a' && col <= 'h' && row >= 1 && row <= 8) {\n\t\t\t\tmoves.insert({col, row});\n\t\t\t}\n\t\t}\n\n\t\treturn moves;\n\t}\n\n\tstd::set<std::pair<char, int>> getPossibleFutureMoves(int n) const override {\n\t\t// Squares we can be on after 0 moves\n\t\tstd::set<std::pair<char, int>> current{getPosition()};\n\n\t\tfor (int step{0}; step < n; step++) {\n\t\t\tstd::set<std::pair<char, int>> next{};\n\n\t\t\t// Every square reachable in one more move from each current square\n\t\t\tfor (auto const& square : current) {\n\t\t\t\tKnight piece{square};\n\t\t\t\tstd::set<std::pair<char, int>> moves = piece.getPossibleMoves();\n\t\t\t\tfor (auto const& move : moves) {\n\t\t\t\t\tnext.insert(move);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tcurrent = next;\n\t\t}\n\n\t\treturn current;\n\t}\n};\n",
+      "playGame.hpp": "#pragma once\n\n#include <map>\n#include <queue>\n#include <set>\n#include <stdexcept>\n#include <string>\n#include <utility>\n\n#include \"Bishop.hpp\"\n#include \"IChessPiece.hpp\"\n#include \"Knight.hpp\"\n\nint playGame(const std::string& pieceType, const std::pair<char, int>& start,\n             const std::pair<char, int>& goal) {\n\t// Type check first\n\tif (pieceType != \"knight\" && pieceType != \"bishop\") {\n\t\tthrow std::invalid_argument(\"Invalid type!\");\n\t}\n\n\t// BFS: distance holds the fewest moves to reach each square we have seen\n\tstd::map<std::pair<char, int>, int> distance{};\n\tstd::queue<std::pair<char, int>> toVisit{};\n\tdistance[start] = 0;\n\ttoVisit.push(start);\n\n\twhile (!toVisit.empty()) {\n\t\tstd::pair<char, int> square = toVisit.front();\n\t\ttoVisit.pop();\n\n\t\tif (square == goal) {\n\t\t\treturn distance[square];\n\t\t}\n\n\t\t// One-move squares from here, using the right piece\n\t\tstd::set<std::pair<char, int>> moves{};\n\t\tif (pieceType == \"knight\") {\n\t\t\tKnight piece{square};\n\t\t\tmoves = piece.getPossibleMoves();\n\t\t} else {\n\t\t\tBishop piece{square};\n\t\t\tmoves = piece.getPossibleMoves();\n\t\t}\n\n\t\tfor (auto const& next : moves) {\n\t\t\t// Only visit squares we have not seen yet\n\t\t\tif (distance.count(next) == 0) {\n\t\t\t\tdistance[next] = distance[square] + 1;\n\t\t\t\ttoVisit.push(next);\n\t\t\t}\n\t\t}\n\t}\n\n\t// Queue ran out without reaching the goal\n\tthrow std::runtime_error(\"Impossible!\");\n}\n"
+    },
+    "minutes": 30
+  },
+  {
+    "paper": 2,
+    "q": 1,
+    "title": "Run-Length Decoder",
+    "marks": 2.7,
+    "spec": "Write decodeRLE(encoded) where the input is pairs of a repeat digit '1' to '9' followed by the character to repeat, so \"3a2b1c\" gives \"aaabbc\". An empty string returns empty. An odd length or a bad repeat digit at an even index throws std::invalid_argument.",
+    "plan": [
+      "Throw invalid_argument if encoded.size() % 2 != 0.",
+      "Loop i from 0 in steps of 2: repeatChar = encoded[i], letter = encoded[i + 1].",
+      "Throw if repeatChar < '1' or repeatChar > '9'.",
+      "repeatCount = repeatChar - '0', then add letter that many times.",
+      "Return the result; the empty string falls through the loop untouched."
+    ],
+    "traps": [
+      "'0' is a digit but not allowed; check the range '1' to '9', not isdigit.",
+      "Convert with repeatChar - '0'. Using the char directly as a count repeats '3' 51 times.",
+      "Check odd length before the loop, or encoded[i + 1] reads past the end on \"3a2\".",
+      "The character being repeated can be anything, including a digit (\"33\" gives \"333\")."
+    ],
+    "topics": [
+      "strings and char arithmetic",
+      "loops",
+      "exceptions"
+    ],
+    "files": {
+      "RLE.cpp": "#include \"RLE.hpp\"\n\n#include <stdexcept>\n\nstd::string decodeRLE(const std::string& encoded) {\n    // Pairs of (digit, character), so length must be even\n    if (encoded.size() % 2 != 0) {\n        throw std::invalid_argument(\"Encoded string has odd length\");\n    }\n\n    std::string decoded = \"\";\n\n    for (std::size_t i{0}; i < encoded.size(); i = i + 2) {\n        char repeatChar = encoded[i];\n        char letter = encoded[i + 1];\n\n        // Repeat digit must be '1' to '9'\n        if (repeatChar < '1' || repeatChar > '9') {\n            throw std::invalid_argument(\"Bad repeat digit\");\n        }\n\n        int repeatCount = repeatChar - '0';\n        for (int j{0}; j < repeatCount; j++) {\n            decoded = decoded + letter;\n        }\n    }\n\n    return decoded;\n}\n"
+    },
+    "minutes": 8
+  },
+  {
+    "paper": 2,
+    "q": 2,
+    "title": "2D Vector",
+    "marks": 2.7,
+    "spec": "Write Vec2D holding integer x and y with getters, a dot product, + and - returning new vectors, == comparing both parts, and << printing (x, y). Neither operand of + or - changes.",
+    "plan": [
+      "Private members int xValue{0}, yValue{0}; set them in the constructor body.",
+      "Getters return the members; dot returns x * other.x + y * other.y.",
+      "+ and - return Vec2D{...} built from the two sums or differences.",
+      "== returns true only when both parts match.",
+      "<< prints '(' x \", \" y ')' to os and returns os."
+    ],
+    "traps": [
+      "Members named x and y shadow the constructor parameters; x = x does nothing. Use other names.",
+      "Output is exactly (3, -4) with a comma and one space.",
+      "Use os in operator<< and return it; std::cout breaks chaining into other streams.",
+      "Keep the operators const so they work on const vectors and temporaries."
+    ],
+    "topics": [
+      "classes",
+      "operator overloading (+, -, ==, <<)",
+      "const member functions"
+    ],
+    "files": {
+      "Vec2D.hpp": "#pragma once\n\n#include <iostream>\n\nclass Vec2D {\n   public:\n    Vec2D(int x, int y) {\n        xValue = x;\n        yValue = y;\n    }\n\n    int getX() const {\n        return xValue;\n    }\n\n    int getY() const {\n        return yValue;\n    }\n\n    int dot(const Vec2D& other) const {\n        int result = xValue * other.xValue + yValue * other.yValue;\n        return result;\n    }\n\n    Vec2D operator+(const Vec2D& other) const {\n        return Vec2D{xValue + other.xValue, yValue + other.yValue};\n    }\n\n    Vec2D operator-(const Vec2D& other) const {\n        return Vec2D{xValue - other.xValue, yValue - other.yValue};\n    }\n\n    bool operator==(const Vec2D& other) const {\n        if (xValue == other.xValue && yValue == other.yValue) {\n            return true;\n        }\n        return false;\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const Vec2D& v) {\n        os << '(' << v.xValue << \", \" << v.yValue << ')';\n        return os;\n    }\n\n   private:\n    int xValue{0};\n    int yValue{0};\n};\n"
+    },
+    "minutes": 7
+  },
+  {
+    "paper": 2,
+    "q": 3,
+    "title": "Robot Waypoint Distance",
+    "marks": 2.7,
+    "spec": "Write totalPathLength(fileName). Each useful line is x,y; blank lines and lines starting with # are skipped. Return the sum of straight-line distances between consecutive waypoints. A file that will not open throws std::runtime_error, and fewer than two waypoints throws std::invalid_argument.",
+    "plan": [
+      "Open with std::ifstream and throw runtime_error if it is not open.",
+      "Read with std::getline; continue on an empty line or line[0] == '#'.",
+      "Parse with std::stringstream: lineStream >> x >> comma >> y.",
+      "From the second waypoint on, add std::sqrt(dx * dx + dy * dy) to the total, then save x, y as the previous point.",
+      "After the loop throw invalid_argument if fewer than two waypoints, else return the total."
+    ],
+    "traps": [
+      "Use getline, not file >> x, because of the comma and the comment lines.",
+      "Check line.empty() before line[0], or a blank line reads out of range.",
+      "Count waypoints, not lines: a file of only comments must throw invalid_argument.",
+      "Include <cmath>, <fstream> and <sstream> in the .cpp."
+    ],
+    "topics": [
+      "file I/O with std::getline",
+      "std::stringstream parsing",
+      "exceptions",
+      "<cmath>"
+    ],
+    "files": {
+      "Waypoints.cpp": "#include \"Waypoints.hpp\"\n\n#include <cmath>\n#include <fstream>\n#include <sstream>\n#include <stdexcept>\n\ndouble totalPathLength(const std::string& fileName) {\n    std::ifstream file{fileName};\n\n    // File check\n    if (!file.is_open()) {\n        throw std::runtime_error(\"Could not open file: \" + fileName);\n    }\n\n    int waypointCount{0};\n    double totalLength = 0.0;\n    double previousX = 0.0;\n    double previousY = 0.0;\n    std::string line = \"\";\n\n    while (std::getline(file, line)) {\n        // Skip blank lines and comments\n        if (line.empty()) {\n            continue;\n        }\n        if (line[0] == '#') {\n            continue;\n        }\n\n        // Read \"x,y\"\n        std::stringstream lineStream{line};\n        double x = 0.0;\n        double y = 0.0;\n        char comma = ',';\n        if (!(lineStream >> x >> comma >> y)) {\n            continue;  // not a waypoint (e.g. a line of only spaces)\n        }\n\n        // Add the leg from the previous waypoint\n        if (waypointCount > 0) {\n            double dx = x - previousX;\n            double dy = y - previousY;\n            totalLength = totalLength + std::sqrt(dx * dx + dy * dy);\n        }\n\n        previousX = x;\n        previousY = y;\n        waypointCount++;\n    }\n\n    // Need at least two waypoints to make a path\n    if (waypointCount < 2) {\n        throw std::invalid_argument(\"Need at least two waypoints\");\n    }\n\n    return totalLength;\n}\n"
+    },
+    "minutes": 12
+  },
+  {
+    "paper": 2,
+    "q": 4,
+    "title": "Frequency Table",
+    "marks": 2.7,
+    "spec": "Write a class template FrequencyTable<T> that counts how often each item is recorded. count(item) returns 0 for unseen items, mostFrequent() returns the highest-count item with ties going to the smallest item and throws std::logic_error when empty, reset() clears it, and << prints each item as item: count in ascending order.",
+    "plan": [
+      "One member: std::map<T, int> counts{}. record does counts[item]++.",
+      "count: if counts.count(item) == 0 return 0, else return counts.at(item).",
+      "mostFrequent: throw logic_error if empty; start best at the first map entry and only replace it on a strictly higher count.",
+      "reset calls counts.clear().",
+      "<<: range-for over the map, os << item << \": \" << count << '\\n'; return os."
+    ],
+    "traps": [
+      "Strict > in mostFrequent keeps the smaller item on a tie, because the map is already sorted ascending. >= gives the wrong answer (lidar instead of imu).",
+      "count() and mostFrequent() are const, so counts[item] will not compile there; use count() then at().",
+      "Each line ends in a newline, including the last; an empty table prints nothing.",
+      "The method is called count and so is std::map::count; name the member counts so they do not clash."
+    ],
+    "topics": [
+      "class templates",
+      "std::map",
+      "operator<< as a friend",
+      "exceptions",
+      "const correctness"
+    ],
+    "files": {
+      "FrequencyTable.hpp": "#pragma once\n\n#include <iostream>\n#include <map>\n#include <stdexcept>\n\ntemplate <typename T>\nclass FrequencyTable {\n   public:\n    FrequencyTable() = default;\n\n    void record(const T& item) {\n        counts[item]++;\n    }\n\n    int count(const T& item) const {\n        // Never recorded\n        if (counts.count(item) == 0) {\n            return 0;\n        }\n        return counts.at(item);\n    }\n\n    T mostFrequent() const {\n        if (counts.empty()) {\n            throw std::logic_error(\"Table is empty\");\n        }\n\n        // The map is sorted, so start at the smallest item and only\n        // swap on a strictly higher count. Ties keep the smaller item.\n        T best = counts.begin()->first;\n        int bestCount = counts.begin()->second;\n        for (auto const& [item, timesSeen] : counts) {\n            if (timesSeen > bestCount) {\n                best = item;\n                bestCount = timesSeen;\n            }\n        }\n        return best;\n    }\n\n    void reset() {\n        counts.clear();\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const FrequencyTable<T>& ft) {\n        // Map is already in ascending order of item\n        for (auto const& [item, timesSeen] : ft.counts) {\n            os << item << \": \" << timesSeen << '\\n';\n        }\n        return os;\n    }\n\n   private:\n    std::map<T, int> counts{};  // item -> times recorded\n};\n"
+    },
+    "minutes": 10
+  },
+  {
+    "paper": 2,
+    "q": 5,
+    "title": "Actuator Controller",
+    "marks": 2.7,
+    "spec": "The abstract Actuator base is given. ServoMotor::command adds delta then clamps into [minAngle, maxAngle], and report prints Servo at <pos> deg. StepperMotor::command moves delta * stepSize, except on every 3rd call it misses one step towards zero; report prints Stepper at <pos> steps.",
+    "plan": [
+      "Servo: store the two limits in the constructor body. command: pos_ += delta, then clamp with if / else if.",
+      "Stepper: store stepSize and an int commandCount{0}.",
+      "Stepper::command: commandCount++ first, then if commandCount % 3 == 0 use delta - 1, delta + 1 or 0 depending on the sign of delta.",
+      "pos_ = pos_ + steps * stepSize.",
+      "report: std::cout with the exact text and a newline."
+    ],
+    "traps": [
+      "Every call counts towards the 3rd call, including command(0).",
+      "The missed step goes towards zero: delta - 1 when positive, delta + 1 when negative, 0 when zero.",
+      "Exact output: \"Servo at 180 deg\\n\" and \"Stepper at 25 steps\\n\". Here std::cout is correct because report prints to stdout.",
+      "Clamp after adding the whole delta, not step by step."
+    ],
+    "topics": [
+      "inheritance",
+      "pure virtual functions and override",
+      "protected members",
+      "modulo counting"
+    ],
+    "files": {
+      "Actuators.hpp": "#pragma once\n\n#include <iostream>\n\nclass Actuator {\n   public:\n    explicit Actuator(int initialPos) : pos_(initialPos) {}\n    virtual ~Actuator() = default;\n\n    int getPosition() const {\n        return pos_;\n    }\n\n    virtual void command(int delta) = 0;\n    virtual void report() const = 0;\n\n   protected:\n    int pos_;\n};\n\nclass ServoMotor : public Actuator {\n   public:\n    ServoMotor(int initialPos, int minAngle, int maxAngle) : Actuator(initialPos) {\n        lowestAngle = minAngle;\n        highestAngle = maxAngle;\n    }\n\n    void command(int delta) override {\n        // Move first, then clamp into [lowestAngle, highestAngle]\n        pos_ = pos_ + delta;\n        if (pos_ < lowestAngle) {\n            pos_ = lowestAngle;\n        } else if (pos_ > highestAngle) {\n            pos_ = highestAngle;\n        }\n    }\n\n    void report() const override {\n        std::cout << \"Servo at \" << pos_ << \" deg\\n\";\n    }\n\n   private:\n    int lowestAngle{0};\n    int highestAngle{0};\n};\n\nclass StepperMotor : public Actuator {\n   public:\n    StepperMotor(int initialPos, int stepSize) : Actuator(initialPos) {\n        stepDistance = stepSize;\n    }\n\n    void command(int delta) override {\n        commandCount++;\n\n        int steps = delta;\n\n        // Every 3rd call misses one step (towards zero)\n        if (commandCount % 3 == 0) {\n            if (delta > 0) {\n                steps = delta - 1;\n            } else if (delta < 0) {\n                steps = delta + 1;\n            } else {\n                steps = 0;\n            }\n        }\n\n        pos_ = pos_ + steps * stepDistance;\n    }\n\n    void report() const override {\n        std::cout << \"Stepper at \" << pos_ << \" steps\\n\";\n    }\n\n   private:\n    int stepDistance{0};\n    int commandCount{0};  // counts every call, including delta == 0\n};\n"
+    },
+    "minutes": 10
+  },
+  {
+    "paper": 2,
+    "q": 6,
+    "title": "Moving Window",
+    "marks": 2.7,
+    "spec": "Write MovingWindow, which keeps at most windowSize of the latest integer readings and drops the oldest when full. average() throws std::logic_error when empty, += adds a reading, prefix -- drops the oldest (no-op when empty), == compares window size and readings, and << prints [r1, r2, ...].",
+    "plan": [
+      "Members: int maxSize{0} and std::vector<int> readings{} (oldest at the front). Constructor throws invalid_argument if windowSize <= 0.",
+      "add: if the window is full, erase readings.begin(), then push_back.",
+      "average: throw logic_error if empty; sum into a double and divide by the size.",
+      "+= calls add and returns *this; -- erases the front if not empty and returns *this.",
+      "==: maxSize and readings both equal. <<: '[' then items joined by \", \" then ']'."
+    ],
+    "traps": [
+      "Integer division: an int sum divided by size gives 1 for [1, 2]; sum into a double.",
+      "+= and prefix -- must return MovingWindow& (return *this), not void or a copy.",
+      "== must also compare windowSize, not just the readings.",
+      "Empty window prints [] and -- on it does nothing (no throw)."
+    ],
+    "topics": [
+      "classes",
+      "std::vector",
+      "operator overloading (+=, prefix --, ==, <<)",
+      "exceptions"
+    ],
+    "files": {
+      "MovingWindow.hpp": "#pragma once\n\n#include <iostream>\n#include <stdexcept>\n#include <vector>\n\nclass MovingWindow {\n   public:\n    MovingWindow(int windowSize) {\n        if (windowSize <= 0) {\n            throw std::invalid_argument(\"Window size must be positive\");\n        }\n        maxSize = windowSize;\n    }\n\n    void add(int value) {\n        // Window full: drop the oldest (front) first\n        int currentCount = readings.size();\n        if (currentCount == maxSize) {\n            readings.erase(readings.begin());\n        }\n        readings.push_back(value);\n    }\n\n    double average() const {\n        if (readings.empty()) {\n            throw std::logic_error(\"Window is empty\");\n        }\n\n        // Sum as a double so the divide is not integer division\n        double total = 0.0;\n        for (int reading : readings) {\n            total = total + reading;\n        }\n        double mean = total / readings.size();\n        return mean;\n    }\n\n    MovingWindow& operator+=(int val) {\n        add(val);\n        return *this;\n    }\n\n    MovingWindow& operator--() {\n        // Does nothing if empty\n        if (!readings.empty()) {\n            readings.erase(readings.begin());\n        }\n        return *this;\n    }\n\n    bool operator==(const MovingWindow& other) const {\n        if (maxSize == other.maxSize && readings == other.readings) {\n            return true;\n        }\n        return false;\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const MovingWindow& w) {\n        os << '[';\n        for (std::size_t i{0}; i < w.readings.size(); i++) {\n            if (i > 0) {\n                os << \", \";\n            }\n            os << w.readings[i];\n        }\n        os << ']';\n        return os;\n    }\n\n   private:\n    int maxSize{0};\n    std::vector<int> readings{};  // oldest at the front\n};\n"
+    },
+    "minutes": 12
+  },
+  {
+    "paper": 2,
+    "q": 7,
+    "title": "Prerequisites",
+    "marks": 2.8,
+    "spec": "Write Handbook, a graph of courses and their direct prerequisites. Support add/remove (removing also drops the course from everyone's prerequisite list), direct and all (transitive) prerequisites, canEnrol, and a study plan that orders the target and all its prerequisites so each course comes after its prerequisites, always picking the alphabetically smallest ready course. Also + (union), == and << (one sorted line per course, or none).",
+    "plan": [
+      "One member: std::map<std::string, std::set<std::string>> prerequisites (course to its direct prerequisites). Every method that names a course first throws invalid_argument if it is missing.",
+      "addPrerequisite: existence check on both, then return if prereq == course, then insert into the set.",
+      "getAllPrerequisites: BFS with a std::queue from the direct prerequisites, collecting into a std::set.",
+      "getStudyPlan: needed = all prerequisites plus target. Repeat until the plan is full: walk needed in sorted order, take the first course not yet taken whose prerequisites are all taken, then break.",
+      "+: copy *this, add all of other's courses, then all of other's links. ==: compare the maps. <<: map and set are sorted, so print in order with \"none\" for empty."
+    ],
+    "traps": [
+      "Order of checks in addPrerequisite: a missing course must throw even when prereq == course.",
+      "removeCourse must erase the course from every other course's set, or == and << still show it (Example 2 relies on this).",
+      "canEnrol is false if the course is already in completed, and courses in completed that are not in the handbook are ignored.",
+      "Study plan is not just sorted order: with Z before A and B, the plan is B, Z, A, T. Recheck what is ready after every pick.",
+      "In operator+ add every course before any link, or addPrerequisite throws on a course not added yet."
+    ],
+    "topics": [
+      "std::map and std::set",
+      "graph traversal (BFS with std::queue)",
+      "topological ordering",
+      "operator overloading (+, ==, <<)",
+      "exceptions"
+    ],
+    "files": {
+      "Handbook.hpp": "#pragma once\n\n#include <iostream>\n#include <map>\n#include <queue>\n#include <set>\n#include <stdexcept>\n#include <string>\n#include <vector>\n\nclass Handbook {\n   public:\n    Handbook() = default;\n\n    void addCourse(std::string course) {\n        // Only add if it is new\n        if (prerequisites.count(course) == 0) {\n            prerequisites[course] = std::set<std::string>{};\n        }\n    }\n\n    void addPrerequisite(std::string prereq, std::string course) {\n        // Both courses must exist (checked before anything else)\n        if (prerequisites.count(prereq) == 0 || prerequisites.count(course) == 0) {\n            throw std::invalid_argument(\"Course not in handbook\");\n        }\n\n        // A course cannot be its own prerequisite\n        if (prereq == course) {\n            return;\n        }\n\n        // set ignores duplicates, so an existing link does nothing\n        prerequisites[course].insert(prereq);\n    }\n\n    void removeCourse(std::string course) {\n        if (prerequisites.count(course) == 0) {\n            throw std::invalid_argument(\"Course not in handbook\");\n        }\n\n        prerequisites.erase(course);\n\n        // Remove it from every other course's prerequisite list\n        for (auto& [name, prereqs] : prerequisites) {\n            prereqs.erase(course);\n        }\n    }\n\n    std::set<std::string> getPrerequisites(std::string course) const {\n        if (prerequisites.count(course) == 0) {\n            throw std::invalid_argument(\"Course not in handbook\");\n        }\n        return prerequisites.at(course);\n    }\n\n    std::set<std::string> getAllPrerequisites(std::string course) const {\n        if (prerequisites.count(course) == 0) {\n            throw std::invalid_argument(\"Course not in handbook\");\n        }\n\n        // BFS back through the prerequisite links\n        std::set<std::string> allPrereqs{};\n        std::queue<std::string> toVisit{};\n        for (auto const& direct : prerequisites.at(course)) {\n            toVisit.push(direct);\n        }\n\n        while (!toVisit.empty()) {\n            std::string current = toVisit.front();\n            toVisit.pop();\n\n            // Already counted, skip it\n            if (allPrereqs.count(current) == 1) {\n                continue;\n            }\n\n            allPrereqs.insert(current);\n            for (auto const& next : prerequisites.at(current)) {\n                toVisit.push(next);\n            }\n        }\n\n        return allPrereqs;\n    }\n\n    bool canEnrol(std::string course, const std::set<std::string>& completed) const {\n        // getAllPrerequisites throws if the course is missing\n        std::set<std::string> needed = getAllPrerequisites(course);\n\n        // Already done it\n        if (completed.count(course) == 1) {\n            return false;\n        }\n\n        // Every prerequisite must be completed\n        for (auto const& prereq : needed) {\n            if (completed.count(prereq) == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n\n    std::vector<std::string> getStudyPlan(std::string target) const {\n        // getAllPrerequisites throws if the target is missing\n        std::set<std::string> needed = getAllPrerequisites(target);\n        needed.insert(target);\n\n        std::vector<std::string> plan{};\n        std::set<std::string> taken{};\n\n        while (plan.size() < needed.size()) {\n            // needed is a sorted set, so the first ready course is the\n            // lexicographically smallest one available\n            for (auto const& course : needed) {\n                if (taken.count(course) == 1) {\n                    continue;\n                }\n\n                bool ready = true;\n                for (auto const& prereq : prerequisites.at(course)) {\n                    if (taken.count(prereq) == 0) {\n                        ready = false;\n                    }\n                }\n\n                if (ready) {\n                    plan.push_back(course);\n                    taken.insert(course);\n                    break;\n                }\n            }\n        }\n\n        return plan;\n    }\n\n    Handbook operator+(const Handbook& other) const {\n        // Start with a copy of this handbook\n        Handbook merged = *this;\n\n        // Add all of the other courses first so the links are valid\n        for (auto const& [course, prereqs] : other.prerequisites) {\n            merged.addCourse(course);\n        }\n\n        // Then add the other handbook's links\n        for (auto const& [course, prereqs] : other.prerequisites) {\n            for (auto const& prereq : prereqs) {\n                merged.addPrerequisite(prereq, course);\n            }\n        }\n\n        return merged;\n    }\n\n    bool operator==(const Handbook& other) const {\n        // Same courses and same direct prerequisites for each\n        if (prerequisites == other.prerequisites) {\n            return true;\n        }\n        return false;\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const Handbook& hb) {\n        // map and set are both sorted, so this prints in alphabetical order\n        for (auto const& [course, prereqs] : hb.prerequisites) {\n            os << course << \": \";\n\n            if (prereqs.empty()) {\n                os << \"none\";\n            }\n\n            bool first = true;\n            for (auto const& prereq : prereqs) {\n                if (!first) {\n                    os << \", \";\n                }\n                os << prereq;\n                first = false;\n            }\n\n            os << '\\n';\n        }\n        return os;\n    }\n\n   private:\n    // course -> its direct prerequisites\n    std::map<std::string, std::set<std::string>> prerequisites{};\n};\n"
+    },
+    "minutes": 30
+  }
+]

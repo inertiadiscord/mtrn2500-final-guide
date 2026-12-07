@@ -1,0 +1,2100 @@
+[
+ {
+  "id": 365730,
+  "lesson": "Lab 1",
+  "type": "true-false",
+  "q": "In general, C++ is a superset of C.",
+  "answers": [],
+  "multi": false,
+  "correct": true,
+  "why": "Ed marks this true: almost all C code is also valid C++. Strictly it is not a perfect superset (some C code fails in C++), but the course answer is true.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365732,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Which of the following file extensions are commonly used for C/C++?",
+  "answers": [
+   ".c",
+   ".h",
+   ".cpp",
+   ".hpp",
+   ".py",
+   ".js",
+   ".ts"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": ".c and .h come from C and also work in C++; .cpp and .hpp are the usual C++ source and header extensions. .py, .js and .ts are Python, JavaScript and TypeScript.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365733,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Why should header files be used?",
+  "answers": [
+   "To facilitate code reuse across multiple files and projects.",
+   "To make code less readable by including everything in the main source file.",
+   "To promote modularity by separating interface declarations from implementation details.",
+   "To slow down compilation by forcing the inclusion of unnecessary code."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   2
+  ],
+  "why": "Headers let many files share the same declarations (reuse) and split the interface from the implementation (modularity). They do not make code less readable or slower on purpose.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365734,
+  "lesson": "Lab 1",
+  "type": "numerical",
+  "q": "How many bits are in a byte typically?",
+  "answers": [],
+  "multi": false,
+  "correct": "8",
+  "why": "A byte is 8 bits.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365735,
+  "lesson": "Lab 1",
+  "type": "numerical",
+  "q": "What is the typical size of `int` in bytes?",
+  "answers": [],
+  "multi": false,
+  "correct": "4",
+  "why": "On normal desktop compilers sizeof(int) is 4 bytes (checked: prints 4).",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365736,
+  "lesson": "Lab 1",
+  "type": "numerical",
+  "q": "How many numbers can be represented with a 3-byte sized integer typically?",
+  "answers": [],
+  "multi": false,
+  "correct": "16777216",
+  "why": "3 bytes = 24 bits, and 24 bits can hold 2^24 = 16777216 different values.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365737,
+  "lesson": "Lab 1",
+  "type": "true-false",
+  "q": "A literal is a constant value that is assigned to a variable or used in an expression.",
+  "answers": [],
+  "multi": false,
+  "correct": true,
+  "why": "A literal is a fixed value written straight into the code, like 42, 3.5 or \"hi\".",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365738,
+  "lesson": "Lab 1",
+  "type": "numerical",
+  "q": "What is the size of an array of 5 double-precision floating-point numbers in bytes typically?",
+  "answers": [],
+  "multi": false,
+  "correct": "40",
+  "why": "A double is 8 bytes, so 5 doubles take 5 x 8 = 40 bytes (checked: sizeof(double[5]) is 40).",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365739,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Which of the following are variable names that will not compile?",
+  "answers": [
+   "1var",
+   "var1",
+   "val-1",
+   "val_1",
+   "1_num",
+   "_num",
+   "num 1",
+   "return"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   2,
+   4,
+   6,
+   7
+  ],
+  "why": "Compiled each one: names cannot start with a digit (1var, 1_num), cannot contain - or a space (val-1, num 1), and cannot be a keyword (return). var1, val_1 and _num compile.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365740,
+  "lesson": "Lab 1",
+  "type": "numerical",
+  "q": "What value will `num` have after an explicit type conversion?\n\n```\nint num{static_cast<int>(3.8)};\n```",
+  "answers": [],
+  "multi": false,
+  "correct": "3",
+  "why": "static_cast<int> on a double cuts off the decimal part (truncates toward zero), so 3.8 becomes 3. Checked: prints 3.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365741,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Which of the following have implicit type conversions?",
+  "answers": [
+   "`int var = 2.1;`",
+   "`int var;`",
+   "`int var = 3;`",
+   "`int var{static_cast<int>(0.001)}`"
+  ],
+  "multi": true,
+  "correct": [
+   0
+  ],
+  "why": "int var = 2.1 silently converts the double 2.1 to int 2, an implicit conversion. int var; has no initialiser, 3 is already an int, and static_cast is an explicit conversion.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365742,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "What datatype is `xyz` inferred as?\n\n```\nint main() {\n    int x{0};\n    double y{2.2};\n    char z{'a'};\n    auto xyz{x + y + z};\n}\n```",
+  "answers": [
+   "`int`",
+   "`double`",
+   "`char`",
+   "`auto`"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "In x + y + z the int and char are promoted to double because y is a double, so auto deduces double. Checked with std::is_same.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365760,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "`#define` is used as a text-replacement macro. Select which are disadvantages to using `#define` to represent magic numbers.",
+  "answers": [
+   "No type checking which can result in unexpected behaviour or errors when a specific datatype is expected",
+   "No evaluation at compile-time which reduces program speed and performance",
+   "No guarantee of const-ness as value can be overriden and changed",
+   "No scoping which can cause namespace collisions"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   3
+  ],
+  "why": "A #define is plain text replacement: it has no type and ignores scope, so it can clash with other names. It is still a compile-time value and cannot be reassigned, so options B and C are not real problems.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365762,
+  "lesson": "Lab 1",
+  "type": "true-false",
+  "q": "`using namespace` in your code should be discouraged because it elevates the scope of objects within the namespace to a global level.",
+  "answers": [],
+  "multi": false,
+  "correct": true,
+  "why": "using namespace dumps every name from that namespace into the current scope, which can cause name clashes (for example your own log vs std::log).",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365763,
+  "lesson": "Lab 1",
+  "type": "short-answer",
+  "q": "Consider this code example with nested namespaces. Replace `ABC` with the code to output the value of  `x`. You should only type in your answer for `ABC` in the text box.\n\n```\nnamespace Gibberish {\n    namespace MoreGibberish {\n        namespace SomeMoreGibberish {\n            int x{102};\n        }\n        namespace OtherGibberish {\n            int y{42};\n        }\n    }\n    int z{36};\n}\n\nint main() {\n    std::cout << ABC << std::endl;\n}\n```",
+  "answers": [],
+  "multi": false,
+  "correct": "Gibberish::MoreGibberish::SomeMoreGibberish::x",
+  "why": "Use :: to walk down each nested namespace to x. Checked: prints 102.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365764,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Which of the `for` loops is equivalent to this range-based `for` loop, given some array `arr`? The `for` loops are equivalent if the `for` loop can be replaced and the output remains the same.\n\n```\nint arr[6] {0, 1, 2, 3, 4, 5};\n\nfor (int elem : arr) {\n    std::cout << elem << \", \";\n}\n```",
+  "answers": [
+   "```\nfor (int i{1}; i <= 6; i++) {\n    std::cout << arr[i] << \", \";\n}\n```",
+   "```\nfor (int i{0}; i <= 6; i++) {\n    std::cout << arr[i] << \", \";\n}\n```",
+   "```\nfor (int i{0}; i < 6; i += 2) {\n    std::cout << arr[i] << \", \";\n}\n```",
+   "```\nfor (int i{0}; i < 6; i++) {\n    std::cout << arr[i] << \", \";\n}\n```"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "A range-for visits indexes 0 to 5. Only i = 0; i < 6; i++ matches; the others start at 1, run past the end (i <= 6 reads garbage) or skip elements.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 365765,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Select which of the following are function definitions.",
+  "answers": [
+   "int foo();",
+   "void foo() {}",
+   "int bar() {\n    return 42;\n}",
+   "void bar();",
+   "int baz(int a, int b) {\n    return a * b;\n}"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2,
+   4
+  ],
+  "why": "A definition has a body in braces { }. int foo(); and void bar(); end in a semicolon, so they are only declarations.",
+  "topic": "functions",
+  "source": "given"
+ },
+ {
+  "id": 365766,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Select the options which are advantages of using functions.",
+  "answers": [
+   "Increases code modularity and reusability",
+   "Reduces code duplication",
+   "Encapsulates code and provides abstraction",
+   "Introduces overhead due to function calls"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   2
+  ],
+  "why": "Functions give modularity and reuse, less duplication and abstraction. Call overhead is a cost, not an advantage.",
+  "topic": "functions",
+  "source": "given"
+ },
+ {
+  "id": 365767,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Which of the following are valid functions declarations using default arguments?",
+  "answers": [
+   "void foo(int a, int b, int c);",
+   "void foo(int a = 1, int b, int c);",
+   "void foo(int a, int b = 1, int c);",
+   "void foo(int a, int b, int c = 1);",
+   "void foo(int a, int b = 1, int c = 1);",
+   "void foo(int a = 1, int b = 1, int c);"
+  ],
+  "multi": true,
+  "correct": [
+   3,
+   4
+  ],
+  "why": "Default arguments must be at the end of the parameter list: once a parameter has a default, every parameter after it needs one too. Compiled: only D and E pass, A has no defaults at all.",
+  "topic": "functions",
+  "source": "given"
+ },
+ {
+  "id": 365768,
+  "lesson": "Lab 1",
+  "type": "multiple-choice",
+  "q": "Consider the function:\n\n```\nint overloaded_function(int a);\n```\nWhich of the following functions are not function overloads of the above function?",
+  "answers": [
+   "```\nint overloaded_function(double a);\n```",
+   "```\nvoid overloaded_function(int a);\n```",
+   "```\nint overloaded_function(int a, int b, int c);\n```",
+   "```\nint overloaded_function(double a, double b);\n```",
+   "```\nint overloaded_function(int a, int b);\n```",
+   "```\nvoid overloaded_function(int a, int b);\n```",
+   "```\ndouble overloaded_function(int a);\n```",
+   "```\nint __function_overloaded__(int a);\n```"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   6,
+   7
+  ],
+  "why": "Overloads need the same name and a different parameter list. void and double versions with (int a) differ only in return type, which clang rejects, and __function_overloaded__ is a different name.",
+  "topic": "functions",
+  "source": "given"
+ },
+ {
+  "id": 392600,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Select which one of the following options is most correct. Classes are",
+  "answers": [
+   "categorisations of primitive data types which affects their behaviour",
+   "functions used to create objects dynamically",
+   "user-defined types that encapsulates data and functions",
+   "collections of primitive data types which encapsulates data"
+  ],
+  "multi": false,
+  "correct": [
+   2
+  ],
+  "why": "A class is a user-defined type that bundles data (members) and functions (methods) together.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392601,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "What style is most appropriate for class names?",
+  "answers": [
+   "`kebab-case`",
+   "`camelCase`",
+   "`snake_case`",
+   "`PascalCase`"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "Class names are usually written in PascalCase, like MyRobot.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392602,
+  "lesson": "Lab 2",
+  "type": "true-false",
+  "q": "In C++, classes and structs are different in that structs cannot have member functions.",
+  "answers": [],
+  "multi": false,
+  "correct": false,
+  "why": "Structs can have member functions too. The only difference is default access: struct members are public by default, class members are private.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392603,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "What does this `.` operator do with respect to classes/structs in C++?",
+  "answers": [
+   "Accesses the members of a class",
+   "Accesses the members of an object",
+   "Accesses and dereferences the members of an object",
+   "Accesses and dereferences the members of a class"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "The dot operator accesses a member of an object, like obj.x. Class-level access uses ::, and -> accesses through a pointer.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392604,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Which of the following constructor calls uses the default constructor?",
+  "answers": [
+   "`MyClass myObject(\"\");`",
+   "`MyClass myObject{};`",
+   "`MyClass myObject;`",
+   "`MyClass myObject(3);`",
+   "`MyClass myObject();`"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2
+  ],
+  "why": "MyClass myObject{}; and MyClass myObject; both run the default constructor (checked). The (\"\") and (3) versions call other constructors, and MyClass myObject(); declares a function (most vexing parse).",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392605,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Given the following code:\n\n```\nclass SomeClass {\n    double mVarA{};\nprivate:\n    int mVarB{};\n};\n```\nWhich of the following statements is true?",
+  "answers": [
+   "`mVarA` is accessible to `SomeClass` only.",
+   "`mVarA` is accessible to everyone.",
+   "`mVarB` is accessible to `SomeClass` only.",
+   "`mVarB` is accessible to everyone."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   2
+  ],
+  "why": "Class members are private by default, so mVarA is private as well as mVarB. Compiled: accessing either from outside the class fails.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392606,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Which of the following is the best definition for encapsulation?",
+  "answers": [
+   "Encapsulation is a concept where data and methods are grouped together into a single component to prevent direct access to internal data.",
+   "Encapsulation is a concept for hiding away implementation details and only exposing necessary data for users to interact with.",
+   "Encapsulation is a technique for structuring data such that different objects of the same class are treated the same way.",
+   "Encapsulation is a technique for compressing data into a single memory block for improved performance."
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "Encapsulation is grouping data and methods into one unit and protecting the internal data. Option B is the definition of abstraction.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392607,
+  "lesson": "Lab 2",
+  "type": "true-false",
+  "q": "Header guards prevent duplicated code when a header file is included multiple times in a program.",
+  "answers": [],
+  "multi": false,
+  "correct": true,
+  "why": "A header guard makes the compiler skip the header's contents if it has already been included, so declarations are not duplicated.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 392608,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Why should implementation be separated from interfaces? Select all that apply.",
+  "answers": [
+   "Implementation details can be hidden from the user.",
+   "Interfaces allow users to know how to interact with data.",
+   "Interfaces expose the implementation details to users",
+   "Implementation details can be modified without modifying the interface and code using the interface."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   3
+  ],
+  "why": "Splitting interface from implementation hides the details, tells users how to use the class, and lets you change the implementation without breaking users. Interfaces do not expose implementation details.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 392609,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Which of the following preprocessor commands are used for header guards?",
+  "answers": [
+   "```\n#pragma header\n```",
+   "```\n#pragma once\n```",
+   "```\n#ifndef HEADER_HPP\n#define HEADER_HPP\n\n#endif HEADER_HPP\n```",
+   "```\n#define HEADER_HPP\n\n#endif HEADER_HPP\n```"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2
+  ],
+  "why": "#pragma once and the #ifndef / #define / #endif pattern are header guards (the extra HEADER_HPP after #endif only gives a warning). #pragma header does nothing and option D has #endif without #if, which is an error.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 392610,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "What is the best definition for a pointer?",
+  "answers": [
+   "Pointers are variables that store the value that the memory address is pointing to.",
+   "Pointers are variables which can store memory addresses as values.",
+   "Pointers are variables that can only store heap memory addresses and not stack memory addresses.",
+   "Pointers are variables that store values on the heap."
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "A pointer is a variable that stores a memory address, which can be on the stack or the heap.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 392611,
+  "lesson": "Lab 2",
+  "type": "true-false",
+  "q": "Heap is used for dynamic memory allocation, and therefore it is faster to read/write memory on the heap than on the stack.",
+  "answers": [],
+  "multi": false,
+  "correct": false,
+  "why": "The heap is for dynamic allocation, but it is slower than the stack because allocation needs bookkeeping. The stack just moves a pointer.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 392612,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "What is the best definition for dereferencing?",
+  "answers": [
+   "Dereferencing gets the value of the pointer.",
+   "Dereferencing gets the memory address of the pointer.",
+   "Dereferencing gets the size of the pointer.",
+   "Dereferencing gets the value at the memory address that the pointer is pointing to."
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "Dereferencing (*ptr) follows the address stored in the pointer and gives the value stored there.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 392613,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Which of these is correctly dereferencing a pointer?",
+  "answers": [
+   "```\n*ptr;\n```",
+   "```\nptr*;\n```",
+   "```\n&ptr;\n```",
+   "```\nptr&;\n```",
+   "```\n->ptr;\n```",
+   "```\nptr->;\n```"
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "*ptr dereferences a pointer. ptr*, ptr&, ->ptr and ptr-> are not valid on their own, and &ptr takes an address.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 392614,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Which of these is correctly getting the address of a pointer?",
+  "answers": [
+   "```\n*ptr;\n```",
+   "```\nptr*;\n```",
+   "```\n&ptr;\n```",
+   "```\nptr&;\n```",
+   "```\n->ptr;\n```",
+   "```\nptr->;\n```"
+  ],
+  "multi": false,
+  "correct": [
+   2
+  ],
+  "why": "&ptr gives the address of the variable ptr itself, which is the address of the pointer.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 392615,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Which of the following is the best definition for a reference? Select all that is true.",
+  "answers": [
+   "References are pointers that point to the same memory address of the original variable.",
+   "References are aliases that provide an alternative name to access the same memory address of the original variable.",
+   "References are variables that get assigned with the same value as the original variable.",
+   "References are aliases that are guaranteed the same value as the original variable via run-time checking."
+  ],
+  "multi": true,
+  "correct": [
+   1
+  ],
+  "why": "A reference is an alias: another name for the same object. It is not a separate pointer, not a copy, and there is no run-time check.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 392616,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "In which of the following statements does `&` represent a reference? Select all that is true.",
+  "answers": [
+   "`int& a{b};`",
+   "`double* a{&b};`",
+   "`void fun(const std::string& a) {...}`",
+   "`for (char& elem : array) {...}`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   2,
+   3
+  ],
+  "why": "& means reference when it follows a type in a declaration: int& a, const std::string& a, char& elem. In double* a{&b} the & takes the address of b.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 392617,
+  "lesson": "Lab 2",
+  "type": "multiple-choice",
+  "q": "Select all which is true.",
+  "answers": [
+   "References are resolved at compile-time.",
+   "References cannot reference a different variable once initialised.",
+   "References can be initialised without a variable.",
+   "References are resolved at run-time."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1
+  ],
+  "why": "A reference is bound when it is created and can never be re-bound to another variable. It must be initialised, so C is false.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 405121,
+  "lesson": "Lab 3",
+  "type": "multiple-choice",
+  "q": "Which of the following assigns a value correctly to an enum?",
+  "answers": [
+   "```\nenum Letters {\n    A{1},\n    B{2},\n    C{3},\n};\n```",
+   "```\nenum Letters {\n    A(1),\n    B(2),\n    C(3),\n};\n```",
+   "```\nenum Letters {\n    A: 1,\n    B: 2,\n    C: 3,\n};\n```",
+   "```\nenum Letters {\n    A = 1,\n    B = 2,\n    C = 3,\n};\n```"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "Enumerator values are set with =, like A = 1. Compiled: the {}, () and : versions are all syntax errors.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 405122,
+  "lesson": "Lab 3",
+  "type": "multiple-choice",
+  "q": "What type of enum is the following?\n\n```\nenum class Colour {\n    red, blue, green\n};\n```",
+  "answers": [
+   "Scoped enum",
+   "Unscoped enum"
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "enum class makes a scoped enum; plain enum is unscoped.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 405123,
+  "lesson": "Lab 3",
+  "type": "true-false",
+  "q": "Scoped enums should be prefered over unscoped enums because scoped enums provide a namespace over its enum values.",
+  "answers": [],
+  "multi": false,
+  "correct": true,
+  "why": "Scoped enums keep their names inside the enum (Colour::red) and do not convert to int implicitly, so they avoid name clashes.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 405125,
+  "lesson": "Lab 3",
+  "type": "multiple-choice",
+  "q": "Which of the following are disadvantages of C arrays when compared to C++ arrays?",
+  "answers": [
+   "C arrays do not provide index-bound checks where C++ arrays can check if an index is out of bounds.",
+   "C arrays do not have built-in methods whereas C++ arrays have methods for common array operations.",
+   "C arrays can grow out of bounds without throwing a segmentation fault unlike C++ arrays.",
+   "C arrays not as lightweight as C++ arrays in performance and memory."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1
+  ],
+  "why": "std::array has .at() for bounds checking and methods like size() and fill(); a C array has neither. C arrays can also overrun silently, and std::array is just as lightweight, so C and D are false.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 405126,
+  "lesson": "Lab 3",
+  "type": "multiple-choice",
+  "q": "Which of the following are NOT methods of `std::array`?",
+  "answers": [
+   "```\nstd::array::front()\n```",
+   "```\nstd::array::push_back()\n```",
+   "```\nstd::array::size()\n```",
+   "```\nstd::array::resize()\n```",
+   "```\nstd::array::fill()\n```",
+   "```\nstd::array::insert()\n```",
+   "```\nstd::array::clear()\n```"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   3,
+   5,
+   6
+  ],
+  "why": "std::array has a fixed size, so it has no push_back, resize, insert or clear (compiled: all four are errors). front, size and fill exist.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 405127,
+  "lesson": "Lab 3",
+  "type": "true-false",
+  "q": "Vectors are more performant and memory-efficient than C++ arrays.",
+  "answers": [],
+  "multi": false,
+  "correct": false,
+  "why": "A vector stores its elements on the heap and has extra bookkeeping, so it is not more efficient than a fixed std::array. Its advantage is that it can grow.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 424506,
+  "lesson": "Lab 4",
+  "type": "multiple-choice",
+  "q": "Which of the following are principles of OOP?",
+  "answers": [
+   "Encapsulation, Classes, Inheritance, Cohesion.",
+   "Polymorphism, Generic Programming, Encapsulation, Abstraction.",
+   "Inheritance, Polymorphism, Generic Programming, Encapsulation.",
+   "Encapsulation, Polymorphism, Abstraction, Inheritance."
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "The four OOP principles are encapsulation, abstraction, inheritance and polymorphism. Generic programming, classes and cohesion are not on the list.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 424507,
+  "lesson": "Lab 4",
+  "type": "multiple-choice",
+  "q": "How should we create classes following OOP principles? Select all that apply.",
+  "answers": [
+   "By writing classes that are cohesive and groups similar behaviour and functionality.",
+   "By writing classes that model nouns rather than verbs.",
+   "By writing classes that expose all internal details for maximum transparency and functionality.",
+   "By writing classes that expose only functions and variables that users need to interface with."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   3
+  ],
+  "why": "Good classes are cohesive, model nouns (things) and only expose what users need. Exposing all internals breaks encapsulation.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 424509,
+  "lesson": "Lab 4",
+  "type": "multiple-choice",
+  "q": "Which of the following phrases best describes inheritance for some class A inheriting some class B?",
+  "answers": [
+   "A has-a B",
+   "A is-a B",
+   "B has-a A",
+   "B is-a A",
+   "A acts-on B",
+   "B acts-on A"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "If A inherits from B, then A is-a B: it has everything B has, plus more.",
+  "topic": "inheritance",
+  "source": "given"
+ },
+ {
+  "id": 424510,
+  "lesson": "Lab 4",
+  "type": "multiple-choice",
+  "q": "Which of the following are reasons to use inheritance? Select all that apply.",
+  "answers": [
+   "Make general classes into more specific classes.",
+   "Pass arguments to objects of classes.",
+   "Add features to existing classes without rewriting them.",
+   "Realise data hiding and encapsulation.",
+   "Makes common code reusable."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   2,
+   4
+  ],
+  "why": "Inheritance specialises a general class, adds features without rewriting, and reuses common code. Passing arguments uses constructors, and data hiding is encapsulation, not inheritance.",
+  "topic": "inheritance",
+  "source": "given"
+ },
+ {
+  "id": 424511,
+  "lesson": "Lab 4",
+  "type": "multiple-choice",
+  "q": "Assume a class `Derived` that is protectedly derived from class `Base`. Which properties in `Base` and `Derived` can the method `foo` directly use?\n\n```\nclass Base {\npublic:\n    int a{};\nprotected:\n    int b{};\nprivate:\n    int c{};\n}\n\nclass Derived : protected Base {\npublic:\n    int d{};\nprotected:\n    int e{};\nprivate:\n    int f{};\n    void foo();\n}\n```",
+  "answers": [
+   "`Base::a`",
+   "`Base::b`",
+   "`Base::c`",
+   "`Derived::d`",
+   "`Derived::e`",
+   "`Derived::f`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   3,
+   4,
+   5
+  ],
+  "why": "A member function of Derived can use its own members (d, e, f) and Base's public and protected members (a, b). Base::c is private to Base, so it fails (compiled).",
+  "topic": "inheritance",
+  "source": "given"
+ },
+ {
+  "id": 424512,
+  "lesson": "Lab 4",
+  "type": "multiple-choice",
+  "q": "Assume a class `Derived` that is protectedly derived from class `Base`. Which properties of `Base` and `Derived` can the function `bar` directly use through a `Derived` object?\n\n```\nclass Base {\npublic:\n    int a{};\nprotected:\n    int b{};\nprivate:\n    int c{};\n}\n\nclass Derived : protected Base {\npublic:\n    int d{};\nprotected:\n    int e{};\nprivate:\n    int f{};\n}\n\nvoid bar();\n```",
+  "answers": [
+   "`Base::a`",
+   "`Base::b`",
+   "`Base::c`",
+   "`Derived::d`",
+   "`Derived::e`",
+   "`Derived::f`"
+  ],
+  "multi": true,
+  "correct": [
+   3
+  ],
+  "why": "Protected inheritance makes Base's public a protected inside Derived, so outside code like bar() can only reach Derived's public d. Compiled: every other option is an access error.",
+  "topic": "inheritance",
+  "source": "given"
+ },
+ {
+  "id": 438501,
+  "lesson": "Lab 5",
+  "type": "multiple-choice",
+  "q": "What data structure would best be used to keep track of the relationship between a restaurant by its name and its number of patrons?",
+  "answers": [
+   "```\nstd::vector<int>\n```",
+   "```\nstd::map<std::string, int>\n```",
+   "```\nstd::vector<std::string>\n```",
+   "```\nstd::map<int, std::string>\n```"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "A map from name to count fits: key std::string for the restaurant, value int for patrons.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 438502,
+  "lesson": "Lab 5",
+  "type": "multiple-choice",
+  "q": "What data structure would best be used to model the number of passengers on each carriage of a train in sequential order?",
+  "answers": [
+   "```\nstd::set<int>\n```",
+   "```\nstd::map<int, int>\n```",
+   "```\nstd::vector<int>\n```",
+   "```\nstd::stack<int>\n```"
+  ],
+  "multi": false,
+  "correct": [
+   2
+  ],
+  "why": "A vector keeps elements in order with one int per carriage.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 438503,
+  "lesson": "Lab 5",
+  "type": "multiple-choice",
+  "q": "What data structure would best represent a line of customers at a cashier?",
+  "answers": [
+   "```\nstd::vector<Customer>\n```",
+   "```\nstd::queue<Customer>\n```",
+   "```\nstd::stack<Customer>\n```",
+   "```\nstd::set<Customer>\n```"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "A queue is first in, first out, like a line at a cashier.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 438504,
+  "lesson": "Lab 5",
+  "type": "true-false",
+  "q": "Iterators can be dereferenced like pointers to obtain the value an iterator is pointing to in a container.",
+  "answers": [],
+  "multi": false,
+  "correct": true,
+  "why": "Iterators overload operator*, so *it gives the element, just like a pointer.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 438505,
+  "lesson": "Lab 5",
+  "type": "true-false",
+  "q": "The `begin()` and `end()` iterators point to the first and last elements of a container respectively.",
+  "answers": [],
+  "multi": false,
+  "correct": false,
+  "why": "begin() points to the first element but end() points one past the last element, not at the last one.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 438506,
+  "lesson": "Lab 5",
+  "type": "true-false",
+  "q": "The `rbegin()` and `rend()` iterators point to the last and first elements of a container respectively.",
+  "answers": [],
+  "multi": false,
+  "correct": false,
+  "why": "rbegin() points to the last element and rend() points one before the first element.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 438508,
+  "lesson": "Lab 5",
+  "type": "true-false",
+  "q": "Lambda expressions have the form\n(capture) [parameters] -> return type { function body }",
+  "answers": [],
+  "multi": false,
+  "correct": false,
+  "why": "The order is wrong. A lambda is [capture](parameters) -> return_type { body }.",
+  "topic": "functions",
+  "source": "given"
+ },
+ {
+  "id": 438509,
+  "lesson": "Lab 5",
+  "type": "multiple-choice",
+  "q": "Which of these code blocks would be correct to assign every element of a vector with the value `42`?",
+  "answers": [
+   "```\nstd::replace(vec.begin(), vec.end(), 1, 42);\n```",
+   "```\nstd::fill(vec.begin(), vec.end(), 42);\n```",
+   "```\nstd::transform(vec.begin(), vec.end(), vec.begin(), [](int num) { return 42; });\n```",
+   "```\nstd::for_each(vec.begin(), vec.end(), [](int& num) { num = 42; });\n```"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2,
+   3
+  ],
+  "why": "Ran each one on {1,2,3}: fill, transform returning 42, and for_each with int& all give 42 42 42. replace only changes elements equal to 1, giving 42 2 3.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 438510,
+  "lesson": "Lab 5",
+  "type": "multiple-choice",
+  "q": "Which of these code blocks would be correct to check every single integer in a vector has the value `42`?",
+  "answers": [
+   "```\nstd::any_of(vec.begin(), vec.end(), [](int num) { return num != 42; });\n```",
+   "```\nstd::none_of(vec.begin(), vec.end(), [](int num) { return num != 42; });\n```",
+   "```\nstd::equal(vec.begin(), vec.end(), [](int num) { return num == 42; });\n```",
+   "```\nstd::all_of(vec.begin(), vec.end(), [](int num) { return num == 42; });\n```"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   3
+  ],
+  "why": "all_of(== 42) and none_of(!= 42) both return true only when every element is 42 (checked). any_of(!= 42) is the opposite, and std::equal with a lambda does not compile.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 442203,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Which of the following is/are a valid variable name(s) in C++? [select one or more]",
+  "answers": [
+   "`class`",
+   "`Class`",
+   "`class1`",
+   "`1class`",
+   "`class 1`",
+   "`class_1`",
+   "`class-1`"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2,
+   5
+  ],
+  "why": "Compiled each: class is a keyword, names cannot start with a digit or contain a space or -. Class (capital C), class1 and class_1 are fine because C++ is case sensitive.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 442204,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What is the output of the following code (assuming all needed headers are included)? [select one]\n\n```\nint main() {\n    int i {5};\n    double j {2.0};\n    double k {static_cast<int>(i / j)};\n    std::cout << k << std::endl;\n}\n```",
+  "answers": [
+   "2",
+   "2.5",
+   "3",
+   "Compilation warning/error"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "double k{static_cast<int>(i / j)} puts a non-constant int into a double with braces, which is a narrowing conversion. clang gives an error; g++ 14 gives a narrowing warning and prints 2. Either way the answer is warning/error.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 442205,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Which of the following are valid function declarations using default arguments? [select one or more]",
+  "answers": [
+   "`void fun(int x, double y);`",
+   "`void fun(int x = 3, double y);`",
+   "`void fun(int x, double y = 3.3);`",
+   "`void fun(int x = 3, double y = 3.3);`",
+   "`void fun(int x {3}, double y {3.3});`"
+  ],
+  "multi": true,
+  "correct": [
+   2,
+   3
+  ],
+  "why": "Defaults must be at the end of the list, so (int x, double y = 3.3) and (int x = 3, double y = 3.3) work. (int x = 3, double y) fails, and int x {3} is not valid syntax for a default argument (compiled).",
+  "topic": "functions",
+  "source": "given"
+ },
+ {
+  "id": 442206,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Which of the following constructor calls will call the default constructor? [select one or more]",
+  "answers": [
+   "`MyClass myObject {};`",
+   "`MyClass myObject {\"\"};`",
+   "`MyClass myObject ();`",
+   "`MyClass myObject;`",
+   "`MyClass myObject{MyClass()};`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   3,
+   4
+  ],
+  "why": "MyClass myObject {}; and MyClass myObject; call the default constructor. MyClass myObject{MyClass()} also calls it: MyClass() makes a default-constructed object and C++17 elides the copy (checked: prints only DEF). MyClass myObject (); declares a function, and {\"\"} calls a different constructor.",
+  "topic": "classes",
+  "source": "derived"
+ },
+ {
+  "id": 442207,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Given the code below (assuming all needed headers are included):\n\n```\nclass MyClass { \npublic: \n    MyClass() = default; \n    MyClass(int data1, double data2 = 3.3) \n        : mData1 {data1}, \n          mData2 {data2} {} \n    MyClass(std::pair<int, double> pair) \n        : mData1 {pair.first}, \n          mData2 {pair.second} {} \nprivate: \n    int mData1 {1}; \n    double mData2 {2.2}; \n};\n```\nWhich of the following instantiations of `MyClass` is/are valid? [select one or more]",
+  "answers": [
+   "`MyClass myClass {};`",
+   "`MyClass myClass {2};`",
+   "`MyClass myClass {“3”};`",
+   "`MyClass myClass {4, 5.5};`",
+   "`MyClass myClass {“6, 7.7”};`",
+   "`MyClass myClass {{8, 9.9}};`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "why": "Compiled: {} uses the default constructor, {2} and {4, 5.5} use (int, double = 3.3), and {{8, 9.9}} builds the std::pair constructor. A string literal cannot convert to int or pair, so the \"3\" and \"6, 7.7\" options fail.",
+  "topic": "classes",
+  "source": "given"
+ },
+ {
+  "id": 442208,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "In which of the following statements can the symbol “&” be interpreted as “reference”? [select one or more]",
+  "answers": [
+   "`double &a {b};`",
+   "`int *a {&b};`",
+   "`void fun(const char &c);`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   2
+  ],
+  "why": "double &a {b} and const char &c declare references. In int *a {&b} the & takes the address of b.",
+  "topic": "memory",
+  "source": "given"
+ },
+ {
+  "id": 442209,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Given the code below, what is the underlying value of C in the enumeration? [select one]\n\n```\nenum class collection {A, B, C, D=4};\n```",
+  "answers": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "multi": false,
+  "correct": [
+   2
+  ],
+  "why": "Enumerators count up from 0 unless set, so A = 0, B = 1, C = 2 (checked: prints 2). D = 4 does not change C.",
+  "topic": "basics",
+  "source": "given"
+ },
+ {
+  "id": 442210,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What is the output of the following code (assuming all needed headers are included)? [select one]\n\n```\nvoid fun(std::array<int, 3>& arr) { \n    for (auto elem& : arr) { \n        elem += 1; \n    } \n} \nint main() { \n    std::array<int, 3> arr {2, 2, 2}; \n    fun(arr); \n    std::cout << arr[0] << std::endl; \n}\n```",
+  "answers": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "Intended answer 3: the array is passed by reference and each element gets +1, so arr[0] is 3. Flag: as printed, auto elem& is a typo for auto& elem and does not compile on clang or g++; with auto& it prints 3.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 442211,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Given the code below (assuming all needed headers are included):\n\n```\nclass A {\n    double mData{};\npublic:\n    void fun() { /* implementation */ }\n};\n\nclass B : public A {\n    /* implementation */\n};\n```\nWhich of the following statements are true? [select one or more]",
+  "answers": [
+   "`mData` is visible to class A (and its friends) only",
+   "`mData` is visible to class B (and its friends) only",
+   "`mData` is visible to class A and B (and their friends) only",
+   "`mData` is visible to everyone"
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "mData is private in A (class default), so only A and its friends can see it. Even B, a public child, cannot access it (compiled: error).",
+  "topic": "inheritance",
+  "source": "given"
+ },
+ {
+  "id": 442212,
+  "lesson": "[PRACTICE] Midterm Test - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "To access the element pointed to by an iterator `iter`, use: [select one]",
+  "answers": [
+   "`*iter`",
+   "`iter->`",
+   "`&iter`",
+   "`iter`"
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "*iter dereferences the iterator to get the element it points to.",
+  "topic": "stl",
+  "source": "given"
+ },
+ {
+  "id": 482807,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "Runtime refers to when the compiler converts source code into executable code.",
+  "answers": [
+   "True",
+   "False"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "False. Converting source to an executable is compile time; runtime is when the program actually runs.",
+  "topic": "basics",
+  "source": "derived"
+ },
+ {
+  "id": 482808,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "What is the output of the following code (assuming all needed headers are included)? [select one] \n\n```\nint main() { \n    int i{1.5}; \n    ++i; \n    std::cout << i << std::endl; \n    return 0; \n  } \n```",
+  "answers": [
+   "1",
+   "1.5",
+   "2",
+   "2.5",
+   "3",
+   "Compilation warning/error"
+  ],
+  "multi": false,
+  "correct": [
+   5
+  ],
+  "why": "int i{1.5} is a narrowing conversion from double to int inside braces, which is an error for a constant on both clang and g++.",
+  "topic": "basics",
+  "source": "derived"
+ },
+ {
+  "id": 482809,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "Suppose we have declared the following function: \nint add(int a, int b)Which of the following is/are valid overloads of the above function? [select one or more]",
+  "answers": [
+   "`double add(double a, double b);`",
+   "`int add(double a, double b);`",
+   "`double add(int a, int b);`",
+   "`int add(int a);`",
+   "`int Add(int a);`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   3
+  ],
+  "why": "Overloads keep the name and change the parameters: (double, double) and (int) work whatever the return type. double add(int, int) differs only in return type (compile error), and Add is a different name, so it is a new function.",
+  "topic": "functions",
+  "source": "derived"
+ },
+ {
+  "id": 482810,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "Which of the following declare(s) a default constructor for a class called Pet? [select one or more]",
+  "answers": [
+   "`Pet();`",
+   "`Pet() = default;`",
+   "`Pet(const std::string& name);`",
+   "`Pet(const std::string& name = \"Bits\");`",
+   "`~Pet();`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   3
+  ],
+  "why": "A default constructor can be called with no arguments: Pet(), Pet() = default, and a constructor whose every parameter has a default (name = \"Bits\"). Pet(const std::string&) needs an argument, and ~Pet() is the destructor.",
+  "topic": "classes",
+  "source": "derived"
+ },
+ {
+  "id": 482811,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "Given the code below (assuming all needed headers are included): \n\n```\nclass MyClass { \n  public: \n    int getData() {return mData;} \n    void setData(int data) {mData = data;} \n    void receiveData() {std::cin >> mData;} \n    void printData() {std::cout << mData << std::endl;}    \n  private: \n    int mData{}; \n}; \n```\nWhich member function(s) of MyClass should be made a const member? [select one or more]",
+  "answers": [
+   "`getData()`",
+   "`setData(int data)`",
+   "`receiveData()`",
+   "`printData()`"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   3
+  ],
+  "why": "getData and printData only read mData, so they should be const. setData and receiveData change mData, so they cannot be const.",
+  "topic": "classes",
+  "source": "derived"
+ },
+ {
+  "id": 482812,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "Given the following code (assuming all needed headers are included): \n\n```\nclass MyClass { \n   public: \n    MyClass(); \n}; \n\nint main() { \n  MyClass myClass1{}; \n  // line 30 \n} \n```\nWhich of the following statements is/are a valid declaration if inserted at line 30? [select one or more]",
+  "answers": [
+   "`MyClass* myClass2 {myClass1};`",
+   "`MyClass* myClass2 {&myClass1};`",
+   "`MyClass& myClass2 {myClass1};`",
+   "`MyClass& myClass2 {*myClass1};`"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2
+  ],
+  "why": "A pointer must hold an address, so MyClass* needs &myClass1; a reference binds straight to the object, so MyClass& takes myClass1. Compiled: the other two are type errors (*myClass1 dereferences a non-pointer).",
+  "topic": "memory",
+  "source": "derived"
+ },
+ {
+  "id": 482813,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "Given the code below, what is the underlying value of C in the enumeration? [select one] \n enum class collection {A=4, B=3, C, D=1};",
+  "answers": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "multi": false,
+  "correct": [
+   4
+  ],
+  "why": "An enumerator without a value is the previous one plus 1. B = 3, so C = 4 (checked: prints 4). Repeated values are allowed.",
+  "topic": "basics",
+  "source": "derived"
+ },
+ {
+  "id": 482814,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "Given the following code (assuming all needed headers are included): \n\n```\nstd::vector<int> vec1{1}; \nstd::vector<int> vec2(2); \n\nfor (auto elem : vec2) { \n    vec1.push_back(3); \n}\n\nstd::cout << vec1.size() << std::endl; \n```\nWhat will be the last statement output to the terminal? [select one]",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "multi": false,
+  "correct": [
+   2
+  ],
+  "why": "vec1{1} holds one element. vec2(2) holds two zeros, so the loop runs twice and pushes two more, giving size 3 (checked).",
+  "topic": "stl",
+  "source": "derived"
+ },
+ {
+  "id": 482815,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "What is the output of the following code (assuming all needed headers are included)? [select one] \n\n```\nclass A { \n  public: \n    A() {std::cout << \"A \";} \n    ~A() {std::cout << \"~A \";}\n}; \nclass B : public A { \n  public: \n    B() {std::cout << \"B \";}\n    ~B() {std::cout << \"~B \";} \n}; \nint main() { \n    B b{};         \n    return 0; \n} \n```",
+  "answers": [
+   "`A ~A`",
+   "`B ~B`",
+   "`A B ~A ~B`",
+   "`A B ~B ~A`",
+   "`B A ~B ~A`",
+   "`B A ~A ~B`"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "Base constructors run first (A then B) and destructors run in reverse (~B then ~A). Checked: prints A B ~B ~A.",
+  "topic": "inheritance",
+  "source": "derived"
+ },
+ {
+  "id": 482816,
+  "lesson": "2026 Midterm MCQs (for review)",
+  "type": "multiple-choice",
+  "q": "What is the iterator returned by `.rend()`? [select one]",
+  "answers": [
+   "an iterator pointing to the element before the first element",
+   "an iterator pointing to the first element",
+   "an iterator pointing to the last element",
+   "an iterator pointing to the element after the last element"
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "rend() points one before the first element; rbegin() points to the last element. Checked by stepping back from rend() to reach the first element.",
+  "topic": "stl",
+  "source": "derived"
+ },
+ {
+  "id": 483070,
+  "lesson": "Lab 8",
+  "type": "multiple-choice",
+  "q": "Which of the following are disadvantages of using exceptions? Select all that apply.",
+  "answers": [
+   "Exceptions have great memory cost to store information needed for stack unwinding.",
+   "Exceptions do not allow error handling of code to be easily separated from error detecting code.",
+   "Error chaining becomes managed by the language and not by the user.",
+   "Exceptions that are caught will crash the program."
+  ],
+  "multi": true,
+  "correct": [
+   0
+  ],
+  "why": "Exceptions cost memory and time for stack unwinding. B is false because exceptions separate error detection from handling, C is an advantage, and a caught exception does not crash the program.",
+  "topic": "exceptions",
+  "source": "given"
+ },
+ {
+  "id": 483071,
+  "lesson": "Lab 8",
+  "type": "multiple-choice",
+  "q": "Which of the following options replaces `access` with more modern error handling and with the most accurate exception type?\n\n```\nint access(std::vector<int>& vec, int index) {\n    if (index < 0 || index >= vec.size()) {\n        return -1;\n    }\n}\n```",
+  "answers": [
+   "```\nvoid access(std::vector<int>& vec, int index) {\n    if (index < 0 || index >= vec.size()) {\n        try std::out_of_range();\n    }\n}\n```",
+   "```\nvoid access(std::vector<int>& vec, int index) {\n    if (index < 0 || index >= vec.size()) {\n        throw std::out_of_range();\n    }\n}\n```",
+   "```\nvoid access(std::vector<int>& vec, int index) {\n    if (index < 0 || index >= vec.size()) {\n        throw std::exception();\n    }\n}\n```",
+   "```\nvoid access(std::vector<int>& vec, int index) {\n    if (index < 0 || index >= vec.size()) {\n        try std::exception();\n    }\n}\n```"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "Ed's key is B: use throw (not try) and std::out_of_range is the most accurate type for a bad index. Flag: std::out_of_range has no default constructor, so throw std::out_of_range(); does not compile on clang or g++; it needs a message, e.g. std::out_of_range(\"bad index\").",
+  "topic": "exceptions",
+  "source": "given"
+ },
+ {
+  "id": 483072,
+  "lesson": "Lab 8",
+  "type": "true-false",
+  "q": "Streams are a layer of abstraction that represents an I/O device that allows users to interface with real I/O devices generically.",
+  "answers": [],
+  "multi": false,
+  "correct": true,
+  "why": "A stream is an abstraction over an I/O device, so << and >> work the same for the console, files and strings.",
+  "topic": "io",
+  "source": "given"
+ },
+ {
+  "id": 483074,
+  "lesson": "Lab 8",
+  "type": "multiple-choice",
+  "q": "After executing the following code, what will var1 become?\n\n```\nstd::stringstream ss{\"12345\\t6.789\"};\nauto var1{1};\nauto var2{1.1};\nss >> var1 >> var2;\n```",
+  "answers": [
+   "12345",
+   "6.789",
+   "123456.789",
+   "6",
+   "12345\\t6.789",
+   "compiler error"
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "auto var1{1} is an int, so >> reads the first token 12345 and stops at the tab. Checked: var1 = 12345, var2 = 6.789.",
+  "topic": "io",
+  "source": "given"
+ },
+ {
+  "id": 483076,
+  "lesson": "Lab 8",
+  "type": "multiple-choice",
+  "q": "Which of the following are valid operators to overload?",
+  "answers": [
+   "`.`",
+   "`++`",
+   "`@`",
+   "->",
+   "<<",
+   "::"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   3,
+   4
+  ],
+  "why": "++, -> and << can all be overloaded. . and :: are on the short list that cannot be overloaded, and @ is not a C++ operator.",
+  "topic": "operators",
+  "source": "given"
+ },
+ {
+  "id": 483077,
+  "lesson": "Lab 8",
+  "type": "multiple-choice",
+  "q": "Which of the following about friend functions are true?",
+  "answers": [
+   "Friend functions are called using the dot operator on an object of a class.",
+   "Friend functions have access to the private and protected members of a class.",
+   "Friend functions are not members of the class they are declared in.",
+   "Friend functions can only be declared within the protected section of a class."
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2
+  ],
+  "why": "A friend function is not a member, but it can access the class's private and protected members. It is called like a normal function, and it can be declared in any section.",
+  "topic": "operators",
+  "source": "given"
+ },
+ {
+  "id": 513134,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Which of the following statements about polymorphism is true? Select all that apply.",
+  "answers": [
+   "Polymorphism allows a derived class to provide specific implementations of methods defined in a base class.",
+   "Polymorphism of an object does not require using pointers or references of the base class type.",
+   "Polymorphism can be achieved through function overloading and virtual functions.",
+   "Polymorphism can only be applied during run-time and not compile-time."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   2
+  ],
+  "why": "Polymorphism lets derived classes give their own version of base methods, and it covers both overloading (compile time) and virtual functions (run time). Run-time polymorphism needs base pointers or references, so B and D are false.",
+  "topic": "polymorphism",
+  "source": "given"
+ },
+ {
+  "id": 513135,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Which of the following are examples of polymorphism?",
+  "answers": [
+   "The ability of a variable to be static casted to a different type.",
+   "The ability of different functions to have the same name but operate differently based on their arguments.",
+   "The ability of derived classes to override the behavior of base class methods.",
+   "All of the above."
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2
+  ],
+  "why": "Overloading (same name, different arguments) and overriding virtual methods are both polymorphism. A static_cast is just a type conversion, so 'all of the above' is wrong too.",
+  "topic": "polymorphism",
+  "source": "given"
+ },
+ {
+  "id": 513136,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Which of the following are valid upcastings? Select all that apply.",
+  "answers": [
+   "```\nDerived d;\nBase b = d;\n```",
+   "```\nDerived d;\nBase& b = d;\n```",
+   "```\nDerived d;\nBase* b = &d;\n```",
+   "```\nvoid foo(Base b);\nDerived d;\nfoo(d);\n```",
+   "```\nvoid foo(Base& b);\nDerived d;\nfoo(d);\n```",
+   "```\nvoid foo(Base* b);\nDerived d;\nfoo(&d);\n```",
+   "```\nBase b;\nDerived d = b;\n```",
+   "```\nBase b;\nDerived& d = b;\n```",
+   "```\nBase b;\nDerived* d = &b;\n```"
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "why": "Upcasting means a Base& or Base* referring to a Derived object. Options A and D compile but copy into a Base object (object slicing), so the course does not count them. G, H and I go from Base to Derived and do not compile.",
+  "topic": "polymorphism",
+  "source": "given"
+ },
+ {
+  "id": 513137,
+  "lesson": "Lab 9",
+  "type": "true-false",
+  "q": "A class with a virtual function cannot be instantiated because the class is abstract.",
+  "answers": [],
+  "multi": false,
+  "correct": false,
+  "why": "A class is only abstract if it has a pure virtual function (= 0). A class with an ordinary virtual function can be created (compiled fine).",
+  "topic": "polymorphism",
+  "source": "given"
+ },
+ {
+  "id": 513138,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Which of the following is true about pure virtual functions? Select all that apply.",
+  "answers": [
+   "They have no implementation.",
+   "They must be overriden by derived classes.",
+   "They cannot be overriden.",
+   "They disallow classes to be instantiated."
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   3
+  ],
+  "why": "Course key: a pure virtual function (= 0) has no implementation in the class and makes the class abstract, so it cannot be instantiated. Derived classes do not have to override it (they just stay abstract). Technically C++ lets you give a pure virtual a body outside the class (compiled), but the course treats A as true.",
+  "topic": "polymorphism",
+  "source": "given"
+ },
+ {
+  "id": 513140,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Which of the following best describes generic programming?",
+  "answers": [
+   "Writing functions and classes that operate on a single specific data type.",
+   "Writing functions and classes that can be better type inferred.",
+   "Writing functions and classes that can automatically correct type errors.",
+   "Writing functions and classes that can operate on any data type."
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "Generic programming means writing functions and classes that work for any data type, using templates.",
+  "topic": "templates",
+  "source": "given"
+ },
+ {
+  "id": 513141,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Which of the following are the advantages of generic programming? Select all that apply.",
+  "answers": [
+   "Uses less memory at run-time.",
+   "Increases code reusability.",
+   "Simplifies debugging process with more detailed error messages.",
+   "Reduces code duplication and increases maintainability.",
+   "Allows better documentation of code."
+  ],
+  "multi": true,
+  "correct": [
+   1,
+   3
+  ],
+  "why": "Templates make code reusable and cut duplication. They do not save run-time memory, and template error messages are usually harder to read.",
+  "topic": "templates",
+  "source": "given"
+ },
+ {
+  "id": 513142,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Which of the following are valid template functions? Select all that apply.",
+  "answers": [
+   "```\ntemplate <typename T>\nvoid foo(T& a, T b)\n```",
+   "```\ntemplate <typename T, typename U>\ndouble foo(T a, U b)\n```",
+   "```\ntemplate <T>\nvoid foo(T a, int b)\n```",
+   "```\ntemplate <typename T>\nvoid foo(int a, int b)\n```",
+   "```\ntemplate <class T>\nvoid foo(T a, T b)\n```",
+   "```\ntemplate <typename T>\nT foo(T a, T b)\n```"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   3,
+   4,
+   5
+  ],
+  "why": "A template parameter needs typename or class, so template <T> fails (compiled). template <typename T> void foo(int, int) is legal even though T is unused.",
+  "topic": "templates",
+  "source": "given"
+ },
+ {
+  "id": 513143,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "Consider this template function declaration:\n\n```\ntemplate <typename T>\nvoid fun(T t1, T t2);\n```\nWhich of the following are valid function calls?",
+  "answers": [
+   "```\nfun<double>(1.01, 2.003);\n```",
+   "```\nfun<>(1.1, 2.3);\n```",
+   "```\nfun(9.3, 12.2);\n```",
+   "```\nfun<>(2, 4.5);\n```",
+   "```\nfun<int>(\"2500\", 52);\n```",
+   "```\nfun<int>(2, 3.5);\n```",
+   "```\nfun<std::string>(\"Hello, \", \"world!\");\n```"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   2,
+   5,
+   6
+  ],
+  "why": "Compiled each: fun<>(2, 4.5) fails because T cannot be both int and double, and fun<int>(\"2500\", 52) fails because a string literal is not an int. fun<int>(2, 3.5) compiles because 3.5 converts to int 3.",
+  "topic": "templates",
+  "source": "given"
+ },
+ {
+  "id": 513144,
+  "lesson": "Lab 9",
+  "type": "multiple-choice",
+  "q": "How many versions of the template function given will be auto-generated by the compiler?\n\n```\ntemplate <typename T>\nvoid myFun(T val) {\n    // ...\n}\n\nint main(void) {\n    myFun(1);\n    myFun(1.0);\n    myFun(1.0f);\n    myFun(3.75);\n    myFun(\"Hello\");\n}\n```",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "One instance per distinct deduced type: int, double (1.0 and 3.75 share it), float and const char* gives 4 (checked with __PRETTY_FUNCTION__). Note \"Hello\" deduces const char*, not std::string.",
+  "topic": "templates",
+  "source": "given"
+ },
+ {
+  "id": 520886,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What variable will be the SECOND destroyed among `a`, `b`, `c`, `d` and `e` in the following code? For variables that exist in the same scope, the first variable that appears will be the last destroyed (also known as stack order). [select one]\n\n```\nint a{0};\n\nvoid foo() {\n    int d{3};\n}\n\nint main() {\n    int b{1};\n    {\n        int c{2};\n        foo();\n    }\n    int e{4};\n}\n```",
+  "answers": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "multi": false,
+  "correct": [
+   2
+  ],
+  "why": "d is destroyed first when foo() returns, then c at the end of its inner block, then e, then b, and global a last after main. Checked with printing destructors: ~d ~c ~e ~b ~a, so c is second.",
+  "topic": "memory",
+  "source": "derived"
+ },
+ {
+  "id": 520887,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Consider the following class:\n\n```\nclass MyClass {\npublic:\n    void f1(std::string s);\n    void f2(const std::string& s);\n    void f3(std::string s) const;\nprivate:\n    std::string mStr {};\n};\n```\nWhich of the three member functions can legally alter data member `mStr`? [select one or more]",
+  "answers": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1
+  ],
+  "why": "f1 and f2 are non-const member functions, so they can change mStr; the const on f2's parameter only protects s. f3 is a const member function, so assigning mStr is a compile error (checked).",
+  "topic": "classes",
+  "source": "derived"
+ },
+ {
+  "id": 520888,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What is the output of the following code (assuming all needed headers are included)? [select one]\n\n```\ndouble process(double &a) {\n    ++a;\n    return a;\n}\n\nint main() {\n    double a {};\n    process(a);\n    std::cout << a << '\\n';\n    return 0;\n}\n```",
+  "answers": [
+   "0",
+   "1",
+   "<random gibberish>",
+   "Compilation error"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "a starts at 0.0 and is passed by reference, so ++a changes the caller's a to 1. Checked: prints 1.",
+  "topic": "functions",
+  "source": "derived"
+ },
+ {
+  "id": 520889,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Given the code below (assuming all needed headers are included):\n\n```\nint main() { \n    enum class collection {Monday, Tuesday, Wednesday, Thursday}; \n    // line 30 \n    return 0;\n}\n```\nWhich of the following statements will be valid if inserted at line 30? [select one or more]",
+  "answers": [
+   "`int i {Tuesday};`",
+   "`int i {static_cast<int>(Tuesday)};`",
+   "`int i {collection::Tuesday};`",
+   "`int i {static_cast<int>(collection::Tuesday)};`"
+  ],
+  "multi": true,
+  "correct": [
+   3
+  ],
+  "why": "A scoped enum's names need collection:: and do not convert to int implicitly, so only static_cast<int>(collection::Tuesday) compiles (checked). Plain Tuesday is undeclared.",
+  "topic": "basics",
+  "source": "derived"
+ },
+ {
+  "id": 520890,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What is the output of the following code (assuming all needed headers are included): [select one]\n\n```\nint main() {\n    std::array<int, 3> myArray {1, 2, 3};\n    myArray.push_back(4);\n    std::cout << myArray.size() << '\\n';\n    return 0;\n}\n```",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "Compilation warning / error"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "std::array has a fixed size and no push_back, so this is a compile error (checked).",
+  "topic": "stl",
+  "source": "derived"
+ },
+ {
+  "id": 520891,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What is the iterator returned by `.begin()`? [select one]",
+  "answers": [
+   "an iterator pointing to the element before the first element",
+   "an iterator pointing to the first element",
+   "an iterator pointing to the last element",
+   "an iterator pointing to the element after the last element"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "begin() returns an iterator to the first element (checked: *v.begin() is the first value).",
+  "topic": "stl",
+  "source": "derived"
+ },
+ {
+  "id": 520892,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Given the following code, what would be printed to the terminal (assuming all needed headers are included)? [select one]\n\n```\nvoid throw_a_lot_of_exceptions() { \n    throw std::runtime_error(\"Throwing runtime error...\"); \n} \n\nint main(){ \n    try {\n        throw_a_lot_of_exceptions(); \n    } catch (const std::runtime_error& e) { \n        std::cout << \"Caught std::runtime_error!\" << std::endl; \n    } catch (...) {\n        std::cout << \"Other exception caught!\" << std::endl; \n    } \n    return 0; \n}\n```",
+  "answers": [
+   "\"Throwing runtime error...\"",
+   "\"Caught std::runtime_error!\"",
+   "\"Other exception caught!\"",
+   "\"Throwing runtime error...Caught std::runtime_error!\"",
+   "\"Throwing runtime error...Other exception caught!\"",
+   "Nothing printed",
+   "Compilation error"
+  ],
+  "multi": false,
+  "correct": [
+   1
+  ],
+  "why": "The runtime_error is caught by the first matching handler, which prints only Caught std::runtime_error!. The message string is never printed (checked).",
+  "topic": "exceptions",
+  "source": "derived"
+ },
+ {
+  "id": 520893,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What will the following statement do? [select one]\n\n```\nstd::ofstream ofst {\"MTRN2500.csv\"};\n```",
+  "answers": [
+   "Create an object for writing data to a file",
+   "Create an object for reading data from a file",
+   "Create an object for writing data to a file, and open the file for writing",
+   "Create an object for reading data from a file, and open the file for reading"
+  ],
+  "multi": false,
+  "correct": [
+   2
+  ],
+  "why": "Constructing an std::ofstream with a filename creates the object and opens (creates) the file for writing straight away (checked: is_open() is true).",
+  "topic": "io",
+  "source": "derived"
+ },
+ {
+  "id": 520894,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What is the value of `substr` after the following code is executed (assuming all needed headers are included)? [select one]\n\n```\nstd::stringstream ss {\"UNSW-MTRN-2500\\n2XT3-Week5\"}; \nstd::string substr {}; \nstd::getline(ss, substr); \nstd::getline(ss, substr, '-');\n```",
+  "answers": [
+   "UNSW",
+   "MTRN",
+   "2500",
+   "2XT3",
+   "Week5",
+   "UNSW-MTRN-2500",
+   "2XT3-Week5",
+   "UNSW-MTRN-2500\\n2XT3-Week5",
+   "MTRN-2500"
+  ],
+  "multi": false,
+  "correct": [
+   3
+  ],
+  "why": "The first getline reads up to the newline (UNSW-MTRN-2500). The second reads up to the next '-', giving 2XT3 (checked).",
+  "topic": "io",
+  "source": "derived"
+ },
+ {
+  "id": 520895,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "In C++, an operator is essentially [select one or more]",
+  "answers": [
+   "a type",
+   "a variable",
+   "a function",
+   "a class"
+  ],
+  "multi": true,
+  "correct": [
+   2
+  ],
+  "why": "An operator is a function with a special name like operator+, which is why you can overload it.",
+  "topic": "operators",
+  "source": "derived"
+ },
+ {
+  "id": 520896,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Which of the following are possible ways to implement operator overloading? [select one or more]",
+  "answers": [
+   "as a member function",
+   "as a normal non-member function",
+   "as a friend non-member function",
+   "as a friend member function"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1,
+   2
+  ],
+  "why": "An overloaded operator can be a member function, a normal non-member function, or a friend non-member function. A friend is by definition not a member, so 'friend member function' is not an option.",
+  "topic": "operators",
+  "source": "derived"
+ },
+ {
+  "id": 520897,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Given the code below (assuming all needed headers are included):\n\n```\nclass A {\npublic:\n    virtual void fun() { /* implementation */ }\n};\n\nclass B : public A {\npublic:\n    void fun() override { /* implementation */ }\n};\n```\nWhich of the following is/are valid upcasting? [select one of more]",
+  "answers": [
+   "`A a{}; B b{a};`",
+   "`A a{}; B* b {&a};`",
+   "`A a {}; B& b {a};`",
+   "`B b {}; A a {b};`",
+   "`B b {}; A* a {&b};`",
+   "`B b {}; A& a {b};`"
+  ],
+  "multi": true,
+  "correct": [
+   4,
+   5
+  ],
+  "why": "Upcasting points a base pointer or reference at a derived object: A* a{&b} and A& a{b}. A a{b} compiles but copies (slices) the object, and the first three go from A to B, which does not compile (checked).",
+  "topic": "polymorphism",
+  "source": "derived"
+ },
+ {
+  "id": 520898,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "What is the output of the following code (assuming all needed headers are included)? [select one]\n\n```\nclass A {\npublic:\n    void print() { std::cout << \"A!\" << std::endl; }\n};\n\nclass B : public A {\npublic:\n    void print() { std::cout << \"B!\" << std::endl; }\n};\n\nclass C : public B {\npublic:\n    virtual void print() { std::cout << \"C!\" << std::endl; }\n};\n\nclass D : public C {\npublic:\n    void print() override { std::cout << \"D!\" << std::endl; }\n};\n\nint main() {\n    D d {};\n    A& rBase {d};\n    rBase.print();\n    return 0;\n}\n```",
+  "answers": [
+   "A!",
+   "B!",
+   "C!",
+   "D!"
+  ],
+  "multi": false,
+  "correct": [
+   0
+  ],
+  "why": "print only becomes virtual in C, so through an A& the call uses A's non-virtual print and prints A! (checked). Through a C& it would print D!.",
+  "topic": "polymorphism",
+  "source": "derived"
+ },
+ {
+  "id": 520899,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Which of the following are valid template functions? [select one or more]",
+  "answers": [
+   "```\ntemplate <typename T>\nT fun(T a)\n```",
+   "```\ntemplate <class T>\nT fun(T a)\n```",
+   "```\ntemplate <T>\nT fun(T a)\n```",
+   "```\nT fun(T a)\n```"
+  ],
+  "multi": true,
+  "correct": [
+   0,
+   1
+  ],
+  "why": "A template needs template <typename T> or template <class T> in front. template <T> and a bare T fun(T a) do not compile (checked).",
+  "topic": "templates",
+  "source": "derived"
+ },
+ {
+  "id": 520900,
+  "lesson": "[PRACTICE] Final Exam - Theory: Sample",
+  "type": "multiple-choice",
+  "q": "Given the template below:\n\n```\ntemplate <typename T>\nvoid print(T var1, T var2) {\n    std::cout << var << '\\n';\n}\n```\nWhich of the following function calls are correct? [select one or more]",
+  "answers": [
+   "`print(123);`",
+   "`print(123, 456.789);`",
+   "`print<int>(123, 123);`",
+   "`print<double>(123, 123);`"
+  ],
+  "multi": true,
+  "correct": [
+   2,
+   3
+  ],
+  "why": "Intended answer: print<int>(123, 123) and print<double>(123, 123) work; print(123) has too few arguments and print(123, 456.789) deduces T as both int and double. Flag: the body uses undeclared var, a non-dependent name, so clang and g++ 14/16 reject the template at definition and every call fails as printed.",
+  "topic": "templates",
+  "source": "derived"
+ }
+]
